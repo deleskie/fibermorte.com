@@ -1,3 +1,4 @@
+import { secureStorefront } from "./https";
 import {
   DEMO,
   FIELDS,
@@ -490,7 +491,9 @@ function init(el: HTMLElement) {
   }
   active(0);
 }
-if (!customElements.get("fm-hoodie-fit"))
+const secure = secureStorefront(location.href);
+if (secure) location.replace(secure);
+else if (!customElements.get("fm-hoodie-fit"))
   customElements.define(
     "fm-hoodie-fit",
     class extends HTMLElement {

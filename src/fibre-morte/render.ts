@@ -29,7 +29,7 @@ const page = (
 <meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.views[0]) : "images/passage.webp"}"/>
 <meta property="og:description" content="${p?.study ? warning : p?.edition ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=5"/><script src="collection.js?v=5" defer></script></head>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=5"/><script src="collection.js?v=6" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;

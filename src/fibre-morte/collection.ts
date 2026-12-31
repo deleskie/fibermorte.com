@@ -1,3 +1,4 @@
+import { secureStorefront } from "./https";
 import { imagePath, media, pieces, type View } from "./catalog";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const compactHeader = matchMedia("(max-width:940px)");
@@ -304,5 +305,7 @@ function product(root: HTMLElement) {
     }
   };
 }
-if (page) product(page);
+const secure = secureStorefront(location.href);
+if (secure) location.replace(secure);
+else if (page) product(page);
 else homepage();

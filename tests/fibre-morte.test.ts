@@ -1,3 +1,4 @@
+import { secureStorefront } from "../src/fibre-morte/https";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -76,5 +77,29 @@ test("all ten public designs have linked pages, correct study labels and local i
         for (const pose of ["Standing", "Seated"])
           assert(art.some((v) => v.name === n + " · " + pose));
     } else assert.equal(art.length, 0);
+  }
+});
+
+test("HTTP redirects keep the selected look, size and anchor on the storefront", () => {
+  for (const host of ["fibermorte.com", "www.fibermorte.com"]) {
+    for (const link of [
+      "/smoke.html?view=1",
+      "/fit/?cut=offset&view=12",
+      "/#editions",
+      "//example.com/",
+    ]) {
+      assert.equal(
+        secureStorefront("http://" + host + link),
+        "https://fibermorte.com" + link,
+      );
+    }
+  }
+  for (const link of [
+    "https://fibermorte.com/",
+    "http://fibermorte.com.example/",
+    "http://127.0.0.1:54873/",
+    "https://www.fibermorte.com/",
+  ]) {
+    assert.equal(secureStorefront(link), null);
   }
 });
