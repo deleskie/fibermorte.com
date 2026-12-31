@@ -327,7 +327,10 @@ for (const width of [390, 1280]) {
     const file = width < 844 ? "the-way-out-portrait.mp4" : "the-way-out.mp4";
     await screening.click();
     await expect(cinema).toBeVisible();
-    await expect(player).toHaveAttribute("src", "film/" + file);
+    await expect(player).toHaveJSProperty(
+      "src",
+      new URL("film/" + file, url).href,
+    );
     await expect(player.locator('track[kind="captions"]')).toHaveAttribute(
       "src",
       "film/the-way-out.vtt",
