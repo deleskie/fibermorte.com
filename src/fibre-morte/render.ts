@@ -56,7 +56,8 @@ function description(p: Piece, teaser = false) {
   if (!line) return `<p class="prose">${p.text}</p>`;
   const verse = `<p class="prose verse"><span>${p.text}</span> <em>${line}</em></p>`;
   return p.edition && !teaser
-    ? verse + `<p class="edition">${p.edition.finish}<br/>${p.edition.run}, each with a matching archive card.</p>`
+    ? verse +
+        `<p class="edition">${p.edition.finish}<br/>${p.edition.run}, each with a matching archive card.</p>`
     : verse;
 }
 const share = `<button class="share" type="button"><svg width="16" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7H1v10h14V7h-3M8 12V1M4 5l4-4 4 4"/></svg> Share this piece</button><span class="feedback" role="status"></span>`;
