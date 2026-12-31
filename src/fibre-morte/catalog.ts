@@ -12,6 +12,7 @@ export type Piece = {
   price: string;
   type: string;
   text: string;
+  campaign?: { hero: View; refrain: string };
   edition?: { refrain: string; finish: string; run: string };
   views: View[];
   additional?: View;
@@ -44,12 +45,12 @@ const shell: View = {
 const silver: View = {
   name: "Hardware",
   file: "silver.webp",
-  alt: "A faceted cross pull on a black zip, finish study",
+  alt: "A faceted silver pull on a black zip",
 };
 const key: View = {
   name: "The Key",
   file: "key.webp",
-  alt: "A sculpted Gothic cross with openwork detail, proposed sterling finish",
+  alt: "Fine openwork and a central rosette on the sterling silver pull",
 };
 const opening = "Collection 01",
   archive = "Sanctuary";
@@ -87,15 +88,15 @@ export const pieces: Piece[] = [
     additional: {
       name: "Hood up",
       file: "relay-passage.webp",
-      alt: "A woman wearing RELAY Carbon with the hood up and the silver cross at her sleeve",
+      alt: "A woman wearing RELAY Carbon with the hood up and the silver pull at her sleeve",
     },
     type: "Raw-edge pullover",
-    text: "Washed charcoal with a fine raw edge across the shoulders. Two orange stitches frame the pocket. A silver cross hangs from the sleeve zip.",
+    text: "Washed charcoal with a fine raw edge across the shoulders. Two orange stitches frame the pocket. A silver pull catches the light at the sleeve.",
     views: [
       {
         name: "Sleeve",
         file: "relay-study-1.webp",
-        alt: "An aged silver cross on the charcoal sleeve zip",
+        alt: "An aged silver pull on the charcoal sleeve zip",
       },
       {
         name: "Front",
@@ -243,7 +244,7 @@ export const pieces: Piece[] = [
     type: "Custom hardware",
     chapter: archive,
     study: "Ballistic study · Custom finish",
-    text: "A faceted cross against a matte black zip. An individual finish for each commission.",
+    text: "Faceted silver against a matte black zip. An individual finish for each commission.",
     views: [silver, front, back],
   },
   {
@@ -252,9 +253,24 @@ export const pieces: Piece[] = [
     price: "$5,000",
     type: "Private commission",
     chapter: archive,
-    study: "Ballistic study · Private commission",
-    text: "A Gothic cross in .925 sterling silver, numbered on the reverse. Each private commission pairs a fitted OFFSET with a signed archive card. The first two numbers are reserved for the founders.",
-    views: [key, front, back],
+    text: "We melted down the keys.",
+    campaign: {
+      refrain: "We still had to find each other.",
+      hero: {
+        name: "At the gate",
+        file: "last-gate.webp",
+        alt: "A man in the black high-collared Founder’s Edition at the iron gates of a station at dusk",
+      },
+    },
+    views: [
+      {
+        name: "At the station",
+        file: "beyond.webp",
+        alt: "A woman wearing the Founder’s Edition beneath the railway arch, the silver pull at her collar",
+      },
+      key,
+      back,
+    ],
   },
 ];
 export const warning =

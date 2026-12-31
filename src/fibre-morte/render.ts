@@ -20,16 +20,16 @@ const head = (home: boolean) => `
 <a class="studio" href="fit/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3"/></svg>Fit Studio</a></header>`;
 const footer = `<footer><a class="wordmark" href="./">${logo}</a><a class="under" href="./#exchanges">Exchange terms</a><a href="#top">Back to top</a></footer>`;
 const synopsis = (p: Piece) =>
-  p.edition ? p.text + " " + p.edition.refrain : p.text;
+  [p.text, (p.campaign ?? p.edition)?.refrain].filter(Boolean).join(" ");
 const page = (
   body: string,
   p?: Piece,
 ) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>
 <title>${p ? p.title + " — Fibre Morte" : "Fibre Morte — The collection"}</title>
 <meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
-<meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.views[0]) : "images/passage.webp"}"/>
-<meta property="og:description" content="${p?.study ? warning : p?.edition ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=5"/><script src="collection.js?v=6" defer></script></head>
+<meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.campaign?.hero ?? p.views[0]) : "images/passage.webp"}"/>
+<meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign) ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=7"/><script src="collection.js?v=7" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -40,10 +40,12 @@ function buttons(p: Piece, views: View[]) {
   return `<div class="views" role="group" aria-label="${p.title} view">${options.map((v, i) => `<button type="button" data-view="${all.indexOf(v)}" aria-label="${v.name}" aria-pressed="${!i}"><span>${img(v, false, "")}</span></button>`).join("")}</div>`;
 }
 function description(p: Piece) {
-  if (!p.edition) return `<p class="prose">${p.text}</p>`;
-  const { refrain, finish, run } = p.edition;
-  return `<p class="prose verse"><span>${p.text}</span> <em>${refrain}</em></p>
-    <p class="edition">${finish}<br/>${run}</p>`;
+  const line = (p.campaign ?? p.edition)?.refrain;
+  if (!line) return `<p class="prose">${p.text}</p>`;
+  const verse = `<p class="prose verse"><span>${p.text}</span> <em>${line}</em></p>`;
+  return p.edition
+    ? verse + `<p class="edition">${p.edition.finish}<br/>${p.edition.run}</p>`
+    : verse;
 }
 const share = `<button class="share" type="button"><svg width="16" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7H1v10h14V7h-3M8 12V1M4 5l4-4 4 4"/></svg> Share this piece</button><span class="feedback" role="status"></span>`;
 const openers = pieces.filter((p) => p.chapter === "Collection 01");
@@ -58,8 +60,7 @@ function card(p: Piece) {
 }
 function album(p: Piece, label: string) {
   return `<article id="${p.id}" class="album ${p.id}"><a class="plate" href="${link(p)}" aria-label="Inspect ${p.title}">${img(p.views[0])}<span class="plus">${cross}</span></a><div class="album-copy"><p class="over">${label}</p><h2>${p.title}</h2>
- <p class="edition-price">${p.price} USD &nbsp; / &nbsp; ${p.type}</p>${description(p)}
- ${p.study ? `<p class="note">Ballistic design study. ${warning} Commissions are closed.</p>` : ""}
+ <p class="edition-price">${p.price} USD &nbsp; / &nbsp; ${p.campaign ? "OFFSET" : p.type}</p>${description(p)}
  <a class="under" href="${link(p)}">Explore ${p.title}</a></div></article>`;
 }
 function home() {
@@ -74,7 +75,7 @@ function home() {
 ${read}</section>
 <section id="editions" aria-label="First limited edition">${album(pieces[3], "Sacrament 001 &nbsp; / &nbsp; Limited edition")}</section>
 <section id="sanctuary" aria-labelledby="research"><div class="research-top"><div><p class="over">Design studies &nbsp; / &nbsp; 06</p><h2 id="research">Sanctuary</h2></div>
-<div><p>Six studies in the layers beneath the cloth, from a black T-shirt to a private commission.</p><p class="note">All six are untested concepts with no protective rating. Do not rely on them for protection. Proposed prices in USD. Orders are closed.</p></div></div>
+<div><p>Five studies in the layers beneath the cloth. One private commission.</p><p class="note">Collection preview. Prices in USD. Orders are closed.</p></div></div>
 <div class="studies">${pieces
     .slice(4, 9)
     .map(
@@ -82,7 +83,7 @@ ${read}</section>
         `<a class="study" id="${p.id}" href="${link(p)}"><small>0${i + 1}</small><span class="plate">${img(p.views[0])}</span><span class="study-title">${p.title}</span><span class="study-kind">${p.study}</span><span class="amount">${p.price}</span><span class="arrow" aria-hidden="true">↗</span></a>`,
     )
     .join("")}</div>
-${album(pieces[9], "Sanctuary 06 &nbsp; / &nbsp; The Key")}</section>
+${album(pieces[9], "Sanctuary 06 &nbsp; / &nbsp; Private commission")}</section>
 <section class="story" id="archives" aria-labelledby="archive-title">
 <div class="sky"><img src="images/city.webp" alt="A railway follows the river beyond the city wall" width="1923" height="818" loading="lazy"/></div>
 <div class="chapter"><div><p class="over">The Archives &nbsp; / &nbsp; Founding myth</p><h2 id="archive-title">The First Coat</h2></div>
@@ -97,12 +98,64 @@ ${album(pieces[9], "Sanctuary 06 &nbsp; / &nbsp; The Key")}</section>
 <p>If we send the wrong piece, it arrives damaged, it’s defective or it differs materially from our description or measurements, we’ll cover return shipping and offer a refund or replacement. Your legal rights remain intact.</p>
 <p class="fine">Final terms will appear before checkout when orders open.</p></div></section>`;
 }
+function viewer(p: Piece) {
+  const all = media(p);
+  return ` <noscript>${all
+    .filter((v) => !v.illustration)
+    .slice(1)
+    .map((v) => `<a href="${imagePath(v)}">${v.name}</a>`)
+    .join(" · ")}</noscript>
+ <dialog class="viewer" aria-labelledby="viewer-name"><div class="viewer-bar"><h2 id="viewer-name">${p.title}</h2><button class="zoom" type="button">Zoom in</button><button type="button" class="close" aria-label="Close viewer">✕</button></div><div class="pan" tabindex="0" aria-label="Image"><img alt=""/></div><div class="viewer-bar"><button type="button" class="prev" aria-label="Previous view">←</button><span aria-live="polite" class="count"></span><button type="button" class="next" aria-label="Next view">→</button></div></dialog>`;
+}
+
+function foundersPage(
+  p: Piece,
+  campaign: NonNullable<Piece["campaign"]>,
+  gallery: string,
+) {
+  return `<div id="piece" data-id="${p.id}" class="commission">
+  <section class="gate" aria-labelledby="founders-title">
+    <div class="gate-photo">${img(campaign.hero, true)}</div>
+    <div class="gate-copy">
+      <p class="over">Sanctuary 06 &nbsp; / &nbsp; Private commission</p>
+      <h1 id="founders-title">Founder’s <em>Edition</em></h1>
+      ${description(p)}
+      <a class="gate-link" href="#key">The Key <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section id="key" class="keepers" aria-labelledby="key-title">
+    <div class="key-story">
+      <p class="over">The Archives &nbsp; / &nbsp; The Key</p>
+      <h2 id="key-title">Two strangers.<br/><em>One gesture.</em></h2>
+      <p>After the evacuation, the keepers of the underground exchanges cast the metal from their keys into a mark they could wear.</p>
+      <p>Years later, a woman on the far platform touched the silver at her collar. Across the tracks, a man she’d never met did the same.</p>
+    </div>
+    ${gallery}
+  </section>
+  <section class="register" id="commission" aria-labelledby="register-title">
+    <div class="serials">
+      <p class="over">The first two &nbsp; / &nbsp; Reserved</p>
+      <h2 id="register-title">FM-0001<br/><em>FM-0002</em></h2>
+    </div>
+    <div class="register-copy">
+      <p class="prose">The first two belong to the founders.</p>
+      <p>Each OFFSET hoodie is fitted to its wearer and finished by hand. Turn the .925 sterling silver pull over to find the Spine and your number.</p>
+      <p>That number appears again on a signed archive card, tucked inside the case.</p>
+      <div class="commission-price"><span>${p.price} USD</span><span>Private commission · Preview</span></div>
+      <div class="product-links">${share}<a class="under" href="./#archives">The First Coat</a><a class="under" href="./#founder">All pieces</a></div>
+    </div>
+  </section>
+  ${viewer(p)}
+  </div>`;
+}
+
 function product(p: Piece) {
   const all = media(p);
   const gallery = `<div class="gallery">
- <button type="button" class="plate enlarge" aria-label="Enlarge image">${img(p.views[0], true)}<span class="plus">${cross}</span></button>
+ <button type="button" class="plate enlarge" aria-label="Enlarge image">${img(p.views[0], !p.campaign)}<span class="plus">${cross}</span></button>
  ${buttons(p, p.views)}
  <div class="gallery-note" role="status" aria-atomic="true"></div></div>`;
+  if (p.campaign) return foundersPage(p, p.campaign, gallery);
   return `<div id="piece" data-id="${p.id}" class="product-page">
  <a class="trail" href="./#${p.id}">← &nbsp; ${p.chapter} &nbsp; / &nbsp; All pieces</a>
  <div class="product-body">
@@ -119,12 +172,7 @@ function product(p: Piece) {
  ${p.cut ? `<a class="primary" data-fit href="fit/?cut=${p.id}">Compare a hoodie you own <span aria-hidden="true">↗</span></a>` : ""}
  <p class="note">${p.study ? "Proposed price. Outer design shown." : "Preview pricing. Orders are closed."}</p>
  <div class="product-links">${share}<a class="under" href="./#archives">Read the story</a>${!p.study ? '<a class="under" href="./#exchanges">Exchange terms</a>' : ""}</div></div></div>
- <noscript>${all
-   .filter((v) => !v.illustration)
-   .slice(1)
-   .map((v) => `<a href="${imagePath(v)}">${v.name}</a>`)
-   .join(" · ")}</noscript></div>
- <dialog class="viewer" aria-labelledby="viewer-name"><div class="viewer-bar"><h2 id="viewer-name">${p.title}</h2><button class="zoom" type="button">Zoom in</button><button type="button" class="close" aria-label="Close viewer">✕</button></div><div class="pan" tabindex="0" aria-label="Image"><img alt=""/></div><div class="viewer-bar"><button type="button" class="prev" aria-label="Previous view">←</button><span aria-live="polite" class="count"></span><button type="button" class="next" aria-label="Next view">→</button></div></dialog>`;
+ ${viewer(p)}</div>`;
 }
 export async function render() {
   const back = readFileSync(base + "images/offset-1.webp").toString("base64");

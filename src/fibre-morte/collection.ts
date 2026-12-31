@@ -35,7 +35,10 @@ function save(id: string, n: number) {
 }
 function productUrl(id: string, n: number) {
   const u = new URL(id + ".html", location.href);
-  if (n) u.searchParams.set("view", String(n));
+  if (n) {
+    u.searchParams.set("view", String(n));
+    if (id === "founder") u.hash = "key";
+  }
   return u;
 }
 function setPhoto(img: HTMLImageElement, v: View) {
@@ -212,6 +215,7 @@ function product(root: HTMLElement) {
       : photo.alt;
     save(id, n);
     const url = productUrl(id, n);
+    if (piece.campaign && !n) url.hash = location.hash;
     if (location.href !== url.href)
       history.replaceState(history.state, "", url);
     const fit = root.querySelector<HTMLAnchorElement>("[data-fit]");

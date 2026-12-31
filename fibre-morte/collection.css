@@ -638,15 +638,148 @@ header nav {
 }
 .founder .album-copy {
   grid-area: 1/1;
-  padding: 3.5vw;
+  padding: clamp(28px, 4vw, 84px);
 }
 .founder .plate {
+  aspect-ratio: 3/4;
+  height: auto;
+  min-height: 0;
+}
+.founder .plate img {
+  object-position: 50% 21%;
+}
+.founder .over,
+.gate .over {
+  letter-spacing: 0.09em;
+}
+.gate {
+  background: #090a0a;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(560px, 50vw, min(88svh, 1150px));
+  overflow: hidden;
+}
+.gate-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 212svh, 2780px);
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+.gate-photo img {
+  width: 100%;
   height: 100%;
-  min-height: 550px;
+  object-fit: cover;
+  object-position: 71% 12%;
 }
-.founder .note {
-  margin-bottom: 26px;
+.gate-copy {
+  padding: clamp(36px, 4.4vw, 80px) 0 clamp(30px, 4.1vw, 66px) var(--g);
+  max-width: 56%;
 }
+.gate-copy h1 {
+  margin: clamp(20px, 2vw, 42px) 0 clamp(24px, 2.45vw, 46px);
+  font-size: clamp(4.7rem, 8.3vw, 10.8rem);
+  line-height: 0.91;
+}
+.gate-copy h1 em {
+  display: block;
+}
+.gate .verse {
+  font-size: clamp(1.4rem, 2.15vw, 2.95rem);
+}
+.gate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 44px;
+  margin-top: clamp(20px, 2.6vw, 58px);
+  border-bottom: 1px solid #af9171;
+}
+.gate-link span {
+  font-size: 1.4rem;
+  color: #ddbf99;
+}
+.gate-link:hover {
+  border-color: var(--paper);
+  text-decoration: none;
+}
+.keepers,
+.register {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  max-width: 1900px;
+  margin: auto;
+  padding: clamp(60px, 7vw, 135px) var(--g);
+  gap: 8vw;
+}
+.keepers {
+  grid-template-areas: "art copy";
+}
+.keepers .gallery {
+  grid-area: art;
+  position: static;
+  width: 100%;
+}
+.keepers .gallery .plate {
+  aspect-ratio: 3/4;
+  height: auto;
+  background: #131414;
+}
+.key-story {
+  grid-area: copy;
+}
+.key-story h2,
+.serials h2 {
+  margin: 30px 0 38px;
+  font-size: clamp(3rem, 5.35vw, 6.5rem);
+  line-height: 0.99;
+}
+.key-story p:not(.over),
+.register-copy p:not(.prose) {
+  max-width: 43ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.33rem);
+  color: #cfceca;
+  line-height: 1.6;
+  margin: 1em 0 0;
+  text-wrap: pretty;
+}
+.register {
+  border-top: 1px solid var(--line);
+}
+.serials h2 {
+  font-variant-numeric: tabular-nums;
+  color: #e1dccf;
+  margin-bottom: 0;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.serials h2 em {
+  color: #acaaa0;
+}
+.register-copy .prose {
+  font-size: clamp(1.65rem, 2.3vw, 3rem);
+  color: var(--paper);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.commission-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 32px;
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+.commission-price span:first-child {
+  font-size: 1.2rem;
+  color: var(--paper);
+}
+
 .story-actions,
 .product-links,
 .share,
@@ -1075,6 +1208,68 @@ body:has(dialog[open]) {
     aspect-ratio: 1.1;
     min-height: 0;
   }
+  .gate {
+    display: block;
+    min-height: 0;
+  }
+  .gate-photo {
+    position: relative;
+    width: 100%;
+    height: clamp(325px, 112vw, 650px);
+    mask-image: linear-gradient(#000 68%, transparent 100%);
+  }
+  .gate-photo img {
+    object-position: 91% 10%;
+  }
+  .gate-copy {
+    max-width: none;
+    position: relative;
+    margin-top: clamp(-120px, -22vw, -66px);
+    padding: 0 var(--g) 36px;
+  }
+  .gate-copy h1 {
+    font-size: clamp(3.25rem, 13.2vw, 6.4rem);
+    line-height: 0.95;
+  }
+  .gate-copy .over,
+  .keepers .over,
+  .serials .over,
+  .founder .over {
+    font-size: clamp(0.65rem, 2.65vw, 0.78rem);
+    letter-spacing: 0.06em;
+  }
+  .gate-copy .over::before,
+  .founder .over::before {
+    display: none;
+  }
+  .gate .verse,
+  .founder .verse {
+    font-size: clamp(1.24rem, 5.1vw, 1.75rem);
+  }
+  .keepers,
+  .register {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-block: 50px;
+  }
+  .keepers {
+    grid-template-areas: "copy" "art";
+  }
+  .key-story h2,
+  .serials h2 {
+    font-size: clamp(2.75rem, 11vw, 5.25rem);
+    margin-top: 20px;
+  }
+  .key-story h2 {
+    margin-bottom: 24px;
+  }
+  .register {
+    gap: 25px;
+  }
+  .serials h2 {
+    font-size: clamp(3.4rem, 15.4vw, 6.6rem);
+  }
+
   .album h2 {
     max-width: 100%;
     font-size: clamp(2.6rem, 10vw, 4.1rem);

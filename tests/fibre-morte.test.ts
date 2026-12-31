@@ -59,7 +59,12 @@ test("all ten public designs have linked pages, correct study labels and local i
   const base = "fibre-morte/";
   const home = readFileSync(base + "index.html", "utf8");
   assert.equal(new Set(pieces.map((p) => p.id)).size, 10);
-  assert.equal(pieces.filter((p) => p.study).length, 6);
+  assert.equal(pieces.filter((p) => p.study).length, 5);
+  assert.deepEqual(
+    pieces.filter((p) => p.campaign).map((p) => p.id),
+    ["founder"],
+  );
+  assert.equal(pieces.filter((p) => p.chapter === "Sanctuary").length, 6);
   for (const p of pieces) {
     const path = p.id + ".html";
     assert(home.includes('href="' + path + '"'));
@@ -67,6 +72,15 @@ test("all ten public designs have linked pages, correct study labels and local i
     assert(page.includes(p.price + " USD"));
     assert(page.includes("noindex"));
     assert.equal(page.includes(warning), Boolean(p.study));
+    if (p.campaign) {
+      assert(existsSync(base + "images/" + p.campaign.hero.file));
+      assert.doesNotMatch(
+        page,
+        /ballistic|untested|protective|gothic|\bcross(es)?\b/i,
+      );
+      assert(page.includes("FM-0001") && page.includes("FM-0002"));
+      assert(home.includes(p.campaign.refrain));
+    }
     const views = media(p);
     for (const v of views)
       assert(existsSync(base + "images/" + v.file), v.file);

@@ -168,3 +168,54 @@ for (const width of [320, 1280]) {
     },
   );
 }
+
+for (const width of [320, 390, 820, 1440]) {
+  test(
+    "The Key campaign, detail and shared views at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 856 });
+      await page.goto(url + "founder.html");
+      await expect(page.locator(".gate h1")).toHaveText("Founder’s Edition");
+      await expect(page.locator(".gate .verse em")).toHaveText(
+        "We still had to find each other.",
+      );
+      await expect(page.locator(".gate img")).toHaveAttribute(
+        "src",
+        /last-gate/,
+      );
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /beyond/,
+      );
+      await expect(page.locator("body")).not.toContainText(
+        /\bcross(es)?\b|ballistic|untested|protective rating/i,
+      );
+      const checkWidth = async () =>
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+      await checkWidth();
+      await page.locator(".gate-link").click();
+      await expect(page).toHaveURL(/founder.html#key$/);
+      await page.getByRole("button", { name: "The Key", exact: true }).click();
+      await expect(page).toHaveURL(/founder.html\?view=1#key$/);
+      await page.reload();
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /key.webp/,
+      );
+      await page.locator(".enlarge").click();
+      await page.keyboard.press("ArrowRight");
+      await expect(page.getByRole("dialog").locator("img")).toHaveAttribute(
+        "src",
+        /offset-back/,
+      );
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".commission-price")).toContainText(
+        "$5,000 USD",
+      );
+      await expect(page.locator(".serials h2")).toContainText("FM-0002");
+      await checkWidth();
+    },
+  );
+}

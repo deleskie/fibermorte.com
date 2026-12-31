@@ -17,8 +17,8 @@
     />
     <meta name="theme-color" content="#101113" />
     <link rel="icon" href="images/spine.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="collection.css?v=5" />
-    <script src="collection.js?v=6" defer></script>
+    <link rel="stylesheet" href="collection.css?v=7" />
+    <script src="collection.js?v=7" defer></script>
   </head>
   <body>
     <a class="skip" href="#piece">Skip to piece</a>
@@ -155,20 +155,20 @@
           ><a href="images/shell.webp">Shell</a> ·
           <a href="images/offset-back.svg">Back</a></noscript
         >
+        <dialog class="viewer" aria-labelledby="viewer-name">
+          <div class="viewer-bar">
+            <h2 id="viewer-name">OFFSET / Edge</h2>
+            <button class="zoom" type="button">Zoom in</button
+            ><button type="button" class="close" aria-label="Close viewer">✕</button>
+          </div>
+          <div class="pan" tabindex="0" aria-label="Image"><img alt="" /></div>
+          <div class="viewer-bar">
+            <button type="button" class="prev" aria-label="Previous view">←</button
+            ><span aria-live="polite" class="count"></span
+            ><button type="button" class="next" aria-label="Next view">→</button>
+          </div>
+        </dialog>
       </div>
-      <dialog class="viewer" aria-labelledby="viewer-name">
-        <div class="viewer-bar">
-          <h2 id="viewer-name">OFFSET / Edge</h2>
-          <button class="zoom" type="button">Zoom in</button
-          ><button type="button" class="close" aria-label="Close viewer">✕</button>
-        </div>
-        <div class="pan" tabindex="0" aria-label="Image"><img alt="" /></div>
-        <div class="viewer-bar">
-          <button type="button" class="prev" aria-label="Previous view">←</button
-          ><span aria-live="polite" class="count"></span
-          ><button type="button" class="next" aria-label="Next view">→</button>
-        </div>
-      </dialog>
     </main>
     <footer>
       <a class="wordmark" href="./"
