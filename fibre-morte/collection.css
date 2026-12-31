@@ -739,10 +739,25 @@ header nav {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
 }
+.prose.verse {
+  font-size: clamp(1.45rem, 2.05vw, 2.35rem);
+  line-height: 1.35;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.verse span,
+.verse em {
+  display: block;
+}
+.verse em {
+  margin-top: 0.08em;
+}
 .edition {
   margin: 0 0 24px;
+  line-height: 1.65;
   font-size: 0.96rem;
-  color: var(--paper);
+  text-wrap: pretty;
+  color: #d1d0cc;
 }
 .product-text .prose {
   margin: 15px 0 28px;

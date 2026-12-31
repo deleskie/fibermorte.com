@@ -101,6 +101,9 @@ for (const width of [320, 1280]) {
     async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(url);
+      await expect(page.locator("#editions .verse em")).toHaveText(
+        "We gave it to the dead.",
+      );
       const card = page.locator("#relay");
       await card.getByRole("button", { name: "Hood up", exact: true }).click();
       await expect(card.locator(".plate img")).toHaveAttribute(
@@ -131,6 +134,9 @@ for (const width of [320, 1280]) {
         /\bAI\b|portrait|styling study/i,
       );
       await expect(page.locator(".gallery-note")).toHaveClass(/sr-only/);
+      await expect(page.locator(".verse")).toHaveText(
+        "They searched the living for the map. We gave it to the dead.",
+      );
       await expect(page.getByText(/50 numbered pieces/)).toBeVisible();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",

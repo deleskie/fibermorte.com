@@ -19,15 +19,17 @@ const head = (home: boolean) => `
 <nav aria-label="Main"><a href="${home ? "" : "./"}#collection">Collection</a><a href="${home ? "" : "./"}#editions">Editions</a><a href="${home ? "" : "./"}#sanctuary">Sanctuary</a><a href="${home ? "" : "./"}#archives">The Archives</a></nav>
 <a class="studio" href="fit/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3"/></svg>Fit Studio</a></header>`;
 const footer = `<footer><a class="wordmark" href="./">${logo}</a><a class="under" href="./#exchanges">Exchange terms</a><a href="#top">Back to top</a></footer>`;
+const synopsis = (p: Piece) =>
+  p.edition ? p.text + " " + p.edition.refrain : p.text;
 const page = (
   body: string,
   p?: Piece,
 ) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>
 <title>${p ? p.title + " — Fibre Morte" : "Fibre Morte — The collection"}</title>
-<meta name="description" content="${p?.study ? warning : p?.text || "The first release, numbered editions and design studies from Fibre Morte."}"/>
+<meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.views[0]) : "images/passage.webp"}"/>
-<meta property="og:description" content="${p?.study ? warning : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=4"/><script src="collection.js?v=4" defer></script></head>
+<meta property="og:description" content="${p?.study ? warning : p?.edition ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=5"/><script src="collection.js?v=5" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -37,8 +39,12 @@ function buttons(p: Piece, views: View[]) {
   const options = p.additional ? [...views, p.additional] : views;
   return `<div class="views" role="group" aria-label="${p.title} view">${options.map((v, i) => `<button type="button" data-view="${all.indexOf(v)}" aria-label="${v.name}" aria-pressed="${!i}"><span>${img(v, false, "")}</span></button>`).join("")}</div>`;
 }
-const edition = (p: Piece) =>
-  p.edition ? `<p class="edition">${p.edition}</p>` : "";
+function description(p: Piece) {
+  if (!p.edition) return `<p class="prose">${p.text}</p>`;
+  const { refrain, finish, run } = p.edition;
+  return `<p class="prose verse"><span>${p.text}</span> <em>${refrain}</em></p>
+    <p class="edition">${finish}<br/>${run}</p>`;
+}
 const share = `<button class="share" type="button"><svg width="16" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7H1v10h14V7h-3M8 12V1M4 5l4-4 4 4"/></svg> Share this piece</button><span class="feedback" role="status"></span>`;
 const openers = pieces.filter((p) => p.chapter === "Collection 01");
 function card(p: Piece) {
@@ -52,7 +58,7 @@ function card(p: Piece) {
 }
 function album(p: Piece, label: string) {
   return `<article id="${p.id}" class="album ${p.id}"><a class="plate" href="${link(p)}" aria-label="Inspect ${p.title}">${img(p.views[0])}<span class="plus">${cross}</span></a><div class="album-copy"><p class="over">${label}</p><h2>${p.title}</h2>
- <p class="edition-price">${p.price} USD &nbsp; / &nbsp; ${p.type}</p><p class="prose">${p.text}</p>${edition(p)}
+ <p class="edition-price">${p.price} USD &nbsp; / &nbsp; ${p.type}</p>${description(p)}
  ${p.study ? `<p class="note">Ballistic design study. ${warning} Commissions are closed.</p>` : ""}
  <a class="under" href="${link(p)}">Explore ${p.title}</a></div></article>`;
 }
@@ -103,7 +109,7 @@ function product(p: Piece) {
  <div class="product-heading"><div><p class="over">${p.chapter} &nbsp; / &nbsp; ${p.study ? "Untested study" : "Preview"}</p><h1>${p.title}</h1></div><span>${p.price} USD</span></div>
  ${gallery}<div class="product-text"><p class="kind">${p.study ?? p.type}</p>
  ${p.study ? `<p class="safety">${warning} Orders and commissions are closed.</p>` : ""}
- <p class="prose">${p.text}</p>${edition(p)}
+ ${description(p)}
  ${
    all.length > p.views.length
      ? `<div class="fit-views"><p>Fit by size</p><div role="group" aria-label="Illustrated sizes and poses" class="size-views">${["S", "L", "3XL", "5XL"].map((s, i) => `<button data-size="${i}" type="button" aria-pressed="false">${s}</button>`).join("")}</div><div class="poses" role="group" aria-label="Pose">${["Standing", "Seated"].map((s, i) => `<button data-pose="${i}" type="button" aria-pressed="${!i}">${s}</button>`).join("")}</div>

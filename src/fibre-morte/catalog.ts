@@ -12,7 +12,7 @@ export type Piece = {
   price: string;
   type: string;
   text: string;
-  edition?: string;
+  edition?: { refrain: string; finish: string; run: string };
   views: View[];
   additional?: View;
   chapter: "Collection 01" | "Sacrament 001" | "Sanctuary";
@@ -152,8 +152,12 @@ export const pieces: Piece[] = [
     price: "$295",
     chapter: "Sacrament 001",
     type: "Black cotton T-shirt",
-    edition: "50 numbered pieces, each with a matching archive card.",
-    text: "A skull in profile, traced in clear and smoke crystal. A single amber line follows the river beyond the city wall.",
+    text: "They searched the living for the map.",
+    edition: {
+      refrain: "We gave it to the dead.",
+      finish: "Clear, smoke and amber crystal.",
+      run: "50 numbered pieces, each with a matching archive card.",
+    },
     views: [
       {
         name: "Tattooed sleeve",
