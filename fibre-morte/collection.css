@@ -492,8 +492,21 @@ header nav {
   aspect-ratio: auto;
   height: clamp(510px, 47vw, 840px);
 }
+.album.smoke {
+  grid-template-columns: minmax(0, 46%) 1fr;
+}
+.album.smoke .plate {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  align-self: center;
+}
 .smoke .plate img {
-  object-position: 50% 39%;
+  object-position: 50% 10%;
+}
+@media (max-width: 760px) {
+  .album.smoke {
+    grid-template-columns: 1fr;
+  }
 }
 .album-copy {
   padding: 50px var(--g) 50px 0;
@@ -689,6 +702,14 @@ header nav {
 }
 .gallery .views {
   margin-bottom: 12px;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (max-width: 375px) {
+  .gallery .views button {
+    font-size: 0.83rem;
+    padding-inline: 1px;
+  }
 }
 .product-text .prose {
   margin: 15px 0 28px;

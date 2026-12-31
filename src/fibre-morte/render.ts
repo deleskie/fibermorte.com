@@ -27,13 +27,16 @@ const page = (
 <meta name="description" content="${p?.study ? warning : p?.text || "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.views[0]) : "images/passage.webp"}"/>
 <meta property="og:description" content="${p?.study ? warning : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=2"/><script src="collection.js?v=2" defer></script></head>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=3"/><script src="collection.js?v=3" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false) =>
   `<img src="${imagePath(v)}" alt="${v.alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
 const link = (p: Piece, n = 0) => `${p.id}.html${n ? "?view=" + n : ""}`;
-const buttons = (p: Piece, arr: View[]) =>
-  `<div class="views" role="group" aria-label="${p.title} view">${arr.map((v, n) => `<button type="button" data-view="${n}" aria-pressed="${!n}">${v.name}</button>`).join("")}</div>`;
+function buttons(p: Piece, views: View[]) {
+  const all = media(p);
+  const options = p.additional ? [...views, p.additional] : views;
+  return `<div class="views" role="group" aria-label="${p.title} view">${options.map((v, i) => `<button type="button" data-view="${all.indexOf(v)}" aria-pressed="${!i}">${v.name}</button>`).join("")}</div>`;
+}
 const share = `<button class="share" type="button"><svg width="16" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7H1v10h14V7h-3M8 12V1M4 5l4-4 4 4"/></svg> Share this piece</button><span class="feedback" role="status"></span>`;
 const openers = pieces.filter((p) => p.chapter === "Collection 01");
 function card(p: Piece) {
@@ -106,9 +109,10 @@ function product(p: Piece) {
      : ""
  }
  ${p.cut ? `<a class="primary" data-fit href="fit/?cut=${p.id}">Compare a hoodie you own <span aria-hidden="true">↗</span></a>` : !p.study ? '<p class="note">Tee measurements will follow sample fitting.</p>' : ""}
- <p class="note">${p.study ? "Shared silhouette and hardware studies. The proposed interiors are untested." : "Fashion concept artwork. No protective rating. Orders are closed."} Proposed price in USD.</p>
+ <p class="note">${p.study ? "Shared silhouette and hardware studies. The proposed interiors are untested." : "AI campaign imagery. No protective rating. Orders are closed."} Proposed price in USD.</p>
  <div class="product-links">${share}<a class="under" href="./#archives">Read the story</a>${!p.study ? '<a class="under" href="./#exchanges">Exchange terms</a>' : ""}</div></div></div>
- <noscript>${p.views
+ <noscript>${all
+   .filter((v) => !v.illustration)
    .slice(1)
    .map((v) => `<a href="${imagePath(v)}">${v.name}</a>`)
    .join(" · ")}</noscript></div>

@@ -13,6 +13,7 @@ export type Piece = {
   type: string;
   text: string;
   views: View[];
+  additional?: View;
   chapter: "Collection 01" | "Sacrament 001" | "Sanctuary";
   cut?: "offset" | "relay";
   study?: string;
@@ -58,6 +59,11 @@ export const pieces: Piece[] = [
     price: "$425",
     chapter: opening,
     cut: "offset",
+    additional: {
+      name: "Portrait",
+      file: "offset-passage.webp",
+      alt: "A woman in OFFSET with the silver zip running from the folded collar to the hem",
+    },
     type: "Asymmetric zip-up",
     text: "The collar folds across the throat. On the back, a strip of black tape stops just above the hem. The silver Spine picks up the line.",
     views: [
@@ -77,6 +83,11 @@ export const pieces: Piece[] = [
     price: "$395",
     chapter: opening,
     cut: "relay",
+    additional: {
+      name: "Portrait",
+      file: "relay-passage.webp",
+      alt: "A woman wearing RELAY Carbon with the hood up and the silver cross at her sleeve",
+    },
     type: "Raw-edge pullover",
     text: "A fine raw edge follows the shoulders and the pocket openings. Two orange stitches mark the pocket. A small cross hangs from the sleeve zip.",
     views: [
@@ -108,12 +119,17 @@ export const pieces: Piece[] = [
     price: "$145",
     chapter: opening,
     type: "RELAY map T-shirt",
+    additional: {
+      name: "Studio",
+      file: "map-1.webp",
+      alt: "Studio view of the map and copper Spine on the back of The Way Back",
+    },
     text: "A single orange thread runs from the shoulder blades through the street grid. It turns at the left hip and comes into view just above the front hem.",
     views: [
       {
         name: "Back",
-        file: "map-1.webp",
-        alt: "A street map with a fine orange route on the back of a black tee",
+        file: "map-passage.webp",
+        alt: "A woman looks over her shoulder, the orange route tracing the map on her back",
       },
       {
         name: "Front",
@@ -137,6 +153,16 @@ export const pieces: Piece[] = [
     type: "Smoke crystal tee",
     text: "From a distance, a skull. Up close, streets traced in smoke and a river edged in light. The last route out burns amber. Planned as 50 numbered pieces, each with a matching archive card.",
     views: [
+      {
+        name: "Portrait I",
+        file: "smoke-tour.webp",
+        alt: "A long-haired man with a full raven and rose tattoo sleeve wears the crystal skull tee",
+      },
+      {
+        name: "Portrait II",
+        file: "smoke-passage.webp",
+        alt: "A woman with platinum hair wearing the loose black tee with its smoke and amber crystal skull",
+      },
       {
         name: "Front",
         file: "smoke.webp",
@@ -240,5 +266,7 @@ export function media(p: Piece): View[] {
         illustration: true,
       })),
     ),
+    // Keep the original standing and seated view links stable.
+    ...(p.additional ? [p.additional] : []),
   ];
 }

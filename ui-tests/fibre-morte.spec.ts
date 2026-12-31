@@ -94,3 +94,52 @@ for (const width of [320, 390, 820, 1280]) {
     await expect(page.getByText(/within 21 days/)).toBeVisible();
   });
 }
+
+for (const width of [320, 1280]) {
+  test(
+    "Campaign portraits preserve garment and fit views at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(url);
+      const card = page.locator("#relay");
+      await card.getByRole("button", { name: "Portrait", exact: true }).click();
+      await expect(card.locator("img")).toHaveAttribute("src", /relay-passage/);
+      await card.getByRole("link", { name: "View piece" }).click();
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /relay-passage/,
+      );
+      await expect(
+        page.getByRole("button", { name: "Portrait", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect(
+        page.evaluate(() => document.documentElement.scrollWidth),
+      ).resolves.toBeLessThanOrEqual(width);
+      await page.getByRole("button", { name: "S", exact: true }).click();
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /relay-study-fit-4/,
+      );
+      await page.goto(url + "smoke.html");
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /smoke-tour/,
+      );
+      await page
+        .getByRole("button", { name: "Portrait II", exact: true })
+        .click();
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /smoke-passage/,
+      );
+      await page.getByRole("button", { name: "Crystals", exact: true }).click();
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /smoke.webp/,
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    },
+  );
+}

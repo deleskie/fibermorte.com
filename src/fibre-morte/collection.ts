@@ -96,15 +96,17 @@ function homepage() {
     get(".views", el).appendChild(extra);
     const update = (n: number) => {
       if (!views[n]) return;
-      extra.hidden = n < buttons.length;
+      extra.hidden = Array.from(buttons).some(
+        (b) => Number(b.dataset.view) === n,
+      );
       extra.textContent = extra.hidden
         ? ""
         : views[n].name + (views[n].illustration ? " · AI study" : "");
       const fit = el.querySelector<HTMLAnchorElement>("[data-fit]");
       if (fit) fit.href = "fit/?cut=" + p.id + "&view=" + n;
       setPhoto(get<HTMLImageElement>("img", el), views[n]);
-      buttons.forEach((b, i) =>
-        b.setAttribute("aria-pressed", String(i === n)),
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(Number(b.dataset.view) === n)),
       );
       el.querySelectorAll<HTMLAnchorElement>("[data-piece]").forEach(
         (a) => (a.href = productUrl(p.id, n).href),
@@ -112,8 +114,9 @@ function homepage() {
     };
     cardUpdates.set(p.id, update);
     buttons.forEach(
-      (b, i) =>
+      (b) =>
         (b.onclick = () => {
+          const i = Number(b.dataset.view);
           save(p.id, i);
           if (selected()) sync();
           else update(i);
@@ -160,11 +163,18 @@ function product(root: HTMLElement) {
       (pan.scrollHeight - pan.clientHeight) / 2,
     );
   }
+  // Display editorial photographs together, ahead of the illustrated fits.
+  const order = photos
+    .map((_, i) => i)
+    .sort(
+      (a, b) =>
+        Number(!!photos[a].illustration) - Number(!!photos[b].illustration),
+    );
   function renderView() {
     const v = photos[index];
     big.src = imagePath(v);
     big.alt = v.alt;
-    info.textContent = `${index + 1} / ${photos.length}   ·   ${v.name}${v.illustration ? " · AI study" : ""}`;
+    info.textContent = `${order.indexOf(index) + 1} / ${photos.length}   ·   ${v.name}${v.illustration ? " · AI study" : ""}`;
     resize(false);
     pan.style.setProperty("--detail-scale", String(v.scale ?? 1));
     pan.style.setProperty("--detail-center", v.pos ?? "center");
@@ -204,7 +214,7 @@ function product(root: HTMLElement) {
     if (viewer.open) renderView();
   }
   function step(by: number) {
-    change((index + by + photos.length) % photos.length);
+    change(order[(order.indexOf(index) + by + order.length) % order.length]);
   }
   change(
     coords !== null && /^\d+$/.test(coords) && photos[Number(coords)]
