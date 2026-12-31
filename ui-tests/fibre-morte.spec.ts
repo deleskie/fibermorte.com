@@ -290,6 +290,7 @@ for (const width of [320, 390, 820, 1440]) {
     await record.click();
     const modal = page.getByRole("dialog", { name: "FM-0001" });
     await expect(modal).toContainText("Woven para-aramid");
+    await expect(modal).toContainText("Key, Spine and Token");
     await expect(modal).toContainText("Repairs");
     await expect(modal.locator("img")).toHaveAttribute("src", /founder-key/);
     await modal.getByRole("button", { name: "Close record" }).click();
@@ -302,5 +303,55 @@ for (const width of [320, 390, 820, 1440]) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const width of [390, 1280]) {
+  test("The Foundry and on-demand film at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const clips: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().endsWith(".mp4")) clips.push(r.url());
+    });
+    await page.goto(url + "founder.html#film");
+    await expect(
+      page.getByRole("heading", { name: "Three pieces. One melt. One owner." }),
+    ).toBeInViewport();
+    const screening = page.getByRole("link", {
+      name: "Play The Way Out, 24 seconds",
+    });
+    await expect(screening).toBeInViewport();
+    expect(clips).toEqual([]);
+    const cinema = page.getByRole("dialog", { name: "The Way Out" });
+    const player = page.locator("#cinema video");
+    const file = width < 844 ? "the-way-out-portrait.mp4" : "the-way-out.mp4";
+    await screening.click();
+    await expect(cinema).toBeVisible();
+    await expect(player).toHaveAttribute("src", "film/" + file);
+    await expect(player.locator('track[kind="captions"]')).toHaveAttribute(
+      "src",
+      "film/the-way-out.vtt",
+    );
+    // Some open-source Chromium builds omit H.264 and AAC.
+    if (
+      await player.evaluate((v: HTMLVideoElement) =>
+        v.canPlayType('video/mp4; codecs="avc1.64001f, mp4a.40.2"'),
+      )
+    ) {
+      await expect
+        .poll(() => player.evaluate((v: HTMLVideoElement) => v.currentTime))
+        .toBeGreaterThan(0);
+      await expect(player).toHaveJSProperty("duration", 24);
+    }
+    await page.keyboard.press("Escape");
+    await expect(cinema).toBeHidden();
+    await expect(screening).toBeFocused();
+    await expect(player).toHaveJSProperty("paused", true);
+    await expect(player).not.toHaveAttribute("src", /.+/);
+    await page.getByRole("link", { name: "Play film", exact: true }).click();
+    await cinema.getByRole("button", { name: "Close film" }).click();
+    await expect(cinema).toBeHidden();
+    await expect(page).toHaveURL(/founder\.html#film$/);
+    expect(clips.every((clip) => clip.endsWith("/" + file))).toBe(true);
   });
 }

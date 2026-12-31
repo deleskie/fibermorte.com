@@ -142,7 +142,47 @@ function homepage() {
     io.observe(thread);
   }
 }
+function foundersFilm(root: HTMLElement) {
+  const cinema = get<HTMLDialogElement>("#cinema", root);
+  if (!cinema?.showModal) return;
+  const video = get<HTMLVideoElement>("video", cinema);
+  const failure = get(".film-error", cinema);
+  const direct = get<HTMLAnchorElement>("a", failure);
+  video.onerror = () => {
+    failure.hidden = false;
+  };
+  cinema.onclose = () => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  };
+  cinema.onclick = (event) => {
+    if (event.target === cinema) cinema.close();
+  };
+  for (const play of root.querySelectorAll<HTMLAnchorElement>("[data-film]")) {
+    play.setAttribute("aria-haspopup", "dialog");
+    play.setAttribute("aria-controls", "cinema");
+    play.onclick = (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      failure.hidden = true;
+      // Choose once per screening so rotating a phone won't restart the film.
+      const portrait = matchMedia("(orientation: portrait)").matches;
+      cinema.classList.toggle("portrait", portrait);
+      direct.href = video.src = portrait
+        ? "film/the-way-out-portrait.mp4"
+        : play.href;
+      cinema.showModal();
+      // If the device requires a second gesture, native controls are available.
+      void video.play().catch(() => {
+        if (video.error) failure.hidden = false;
+      });
+    };
+  }
+}
+
 function foundersDetails(root: HTMLElement) {
+  foundersFilm(root);
   const actions = get(".way-actions", root);
   const trigger = get<HTMLButtonElement>(".fire", actions);
   const scene = get("figure#reflection", root);

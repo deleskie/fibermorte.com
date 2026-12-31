@@ -1,6 +1,6 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { format } from "prettier";
-import { routeStudy, sampleRecord } from "./founder";
+import { foundry, gateFilm, routeStudy, sampleRecord } from "./founder";
 import {
   pieces,
   media,
@@ -21,7 +21,13 @@ const head = (home: boolean) => `
 <a class="studio" href="fit/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3"/></svg>Fit Studio</a></header>`;
 const footer = `<footer><a class="wordmark" href="./">${logo}</a><a class="under" href="./#exchanges">Exchange terms</a><a href="#top">Back to top</a></footer>`;
 const synopsis = (p: Piece) =>
-  [p.text, (p.campaign ?? p.edition)?.refrain].filter(Boolean).join(" ");
+  [
+    p.text,
+    (p.campaign ?? p.edition)?.refrain,
+    p.campaign && "Three pieces. One melt. One owner.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 const page = (
   body: string,
   p?: Piece,
@@ -30,7 +36,7 @@ const page = (
 <meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.campaign?.hero ?? p.views[0]) : "images/passage.webp"}"/>
 <meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign) ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=10"/><script src="collection.js?v=10" defer></script></head>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=11"/><script src="collection.js?v=11" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -122,11 +128,13 @@ function foundersPage(
       <h1 id="founders-title">Founder’s <em>Edition</em></h1>
       ${description(p)}
       <div class="gate-links">
+        ${gateFilm}
         <a class="gate-link" href="#key">The Key <span aria-hidden="true">↓</span></a>
         <a class="gate-link" href="#flash">Try the flash <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
+  ${foundry}
   <section id="key" class="keepers" aria-labelledby="key-title">
     <div class="key-story">
       <p class="over">The Archives &nbsp; / &nbsp; The Key</p>
@@ -164,7 +172,7 @@ function foundersPage(
     <div class="register-copy">
       <p class="prose">The first two belong to the founders.</p>
       <p>Washed charcoal, fitted to you and finished by hand. A fine raw seam sweeps across the shoulders and meets the diagonal OFFSET zip just below the collar.</p>
-      <p>Turn the .925 sterling silver pull over. Your number sits beside the Spine. You’ll find it again on the signed archive card inside the case.</p>
+      <p>One melt of .925 sterling silver is reserved for your commission alone. Your number is engraved on the Key, the Spine and the Token. Inside the case, the Token rests beside your signed archive card.</p>
       <div class="commission-price"><span>${p.price} USD</span><span>Private commission · Preview</span></div>
       <div class="product-links">${share}<a class="under" href="./#archives">The First Coat</a><a class="under" href="./#founder">All pieces</a></div>
     </div>

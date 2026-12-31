@@ -710,6 +710,181 @@ header nav {
   border-color: var(--paper);
   text-decoration: none;
 }
+.gate-link[data-film] {
+  gap: 9px;
+  color: #f4d5ae;
+}
+.foundry {
+  position: relative;
+  isolation: isolate;
+  background: #090706;
+  overflow: hidden;
+  border-block: 1px solid #2e2721;
+}
+.pour {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: 67%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 50%;
+  mask-image: linear-gradient(to right, transparent, #000 39%);
+}
+.foundry-copy {
+  padding: clamp(56px, 5.4vw, 110px) 0 clamp(56px, 5.4vw, 110px) var(--g);
+  width: 47%;
+}
+.foundry .over {
+  color: #e6b993;
+  letter-spacing: 0.095em;
+}
+.foundry .over::before {
+  background: currentColor;
+}
+.foundry h2 {
+  font-size: clamp(3.4rem, 6.6vw, 8.5rem);
+  line-height: 0.98;
+  margin-block: clamp(22px, 2vw, 39px);
+}
+.foundry em {
+  color: #f3d2aa;
+}
+.silver-story {
+  max-width: 38ch;
+  font-size: clamp(1rem, 1.29vw, 1.33rem);
+  line-height: 1.62;
+  color: #d3cec7;
+  text-wrap: pretty;
+}
+.screening {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(24px, 2.25vw, 48px);
+  font:
+    400 clamp(1.6rem, 2.2vw, 2.35rem)/1.12 "Iowan Old Style",
+    Baskerville,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.03em;
+}
+.screening .kind {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.7rem;
+  color: #dec2a3;
+}
+.start-film {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 4.65vw, 80px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #f1d7b7;
+  border: 1px solid #dabc99;
+}
+.screening:hover {
+  text-decoration: none;
+}
+.screening:is(:focus-visible, :hover) .start-film {
+  background: #f1d7b7;
+  color: #120e0a;
+}
+#cinema {
+  padding: 0;
+  border: 0;
+  background: #080707;
+  color: var(--paper);
+  width: min(100%, 1920px, (100dvh - 64px) * 16 / 9);
+  max-width: 100%;
+  max-height: 100dvh;
+}
+#cinema.portrait {
+  width: min(100%, (100dvh - 64px) * 9 / 16);
+}
+#cinema::backdrop {
+  background: #050403f5;
+}
+.cinema-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 10px 0 20px;
+}
+.cinema-bar h2 {
+  font-size: 1.62rem;
+  margin: 0;
+}
+.cinema-bar button {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+#cinema video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+#cinema.portrait video {
+  aspect-ratio: 9 / 16;
+}
+.film-error {
+  padding: 16px;
+}
+#cinema:has(.film-error:not([hidden])) video {
+  display: none;
+}
+@media (max-width: 980px) {
+  .gate-links {
+    gap: 0 clamp(13px, 2vw, 20px);
+    font-size: 0.91rem;
+  }
+  .gate-link {
+    gap: 7px;
+  }
+  .foundry .over {
+    font-size: 0.7rem;
+  }
+  .foundry .over::before {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .gate-links {
+    gap: 0 clamp(12px, 5vw, 32px);
+  }
+  .pour {
+    position: relative;
+    width: 100%;
+    height: clamp(260px, 75vw, 540px);
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+  .foundry-copy {
+    padding: 0 var(--g) 48px;
+    margin-top: -28px;
+    width: auto;
+  }
+  .foundry h2 {
+    font-size: clamp(3.1rem, 13vw, 5.2rem);
+  }
+}
+@media (max-width: 365px) {
+  .gate-links {
+    justify-content: space-between;
+    font-size: 0.84rem;
+    gap: 0 6px;
+  }
+  .gate-links .gate-link {
+    gap: 5px;
+  }
+  .foundry .over {
+    font-size: 0.65rem;
+  }
+}
 .way-out {
   background: #100f0e;
   border-top: 1px solid var(--line);
