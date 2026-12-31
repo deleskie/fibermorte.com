@@ -188,7 +188,7 @@ for (const width of [320, 390, 820, 1440]) {
         /founder-front/,
       );
       await expect(page.locator("body")).not.toContainText(
-        /\bcross(es)?\b|ballistic|untested|protective rating/i,
+        /\bcross(es)?\b|bullet[ -]?(proof|resistant)|ballistic[ -](protection|resistance)|untested|protective rating/i,
       );
       const checkWidth = async () =>
         expect(
@@ -216,6 +216,9 @@ for (const width of [320, 390, 820, 1440]) {
       await expect(page.locator("#details")).toContainText(
         "programmable NFC tag",
       );
+      await expect(page.locator("#weave")).toContainText(
+        "inner layer made of ballistic fibre for both front panels",
+      );
       const detail = page.getByRole("link", { name: "Enlarge inside pocket" });
       await detail.click();
       const opened = page.getByRole("dialog");
@@ -228,6 +231,12 @@ for (const width of [320, 390, 820, 1440]) {
         "src",
         /founder-cuff/,
       );
+      await page.keyboard.press("ArrowRight");
+      await expect(opened.locator("img")).toHaveAttribute(
+        "src",
+        /founder-weave/,
+      );
+      await expect(opened.locator(".count")).toHaveText("03 / 03");
       await page.keyboard.press("Escape");
       await expect(detail).toBeFocused();
       await expect(page.locator(".enlarge img")).toHaveAttribute(

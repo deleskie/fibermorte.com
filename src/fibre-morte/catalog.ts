@@ -15,7 +15,12 @@ export type Piece = {
   campaign?: {
     hero: View;
     refrain: string;
-    details: (View & { label: string; title: string; text: string })[];
+    details: (View & {
+      label: string;
+      title: string;
+      text: string;
+      featureId?: string;
+    })[];
   };
   edition?: { refrain: string; finish: string; run: string };
   views: View[];
@@ -281,6 +286,15 @@ export const pieces: Piece[] = [
           alt: "A slim circular NFC tag partly withdrawn from a small woven pocket inside the ribbed cuff",
           title: "What you share.",
           text: "Your contact card tonight, your latest work tomorrow. A programmable NFC tag in the left cuff shares your chosen link with a tap from a compatible phone.",
+        },
+        {
+          name: "Front panels",
+          label: "Interlining",
+          featureId: "weave",
+          file: "founder-weave.webp",
+          alt: "Black jersey folded back beside the silver zip to reveal a golden para-aramid weave over washed charcoal",
+          title: "The last seam.",
+          text: "We’ve specified an inner layer made of ballistic fibre for both front panels. The last seam closes the black jersey over the golden weave of para-aramid.",
         },
       ],
     },

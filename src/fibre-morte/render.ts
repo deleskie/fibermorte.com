@@ -29,7 +29,7 @@ const page = (
 <meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.campaign?.hero ?? p.views[0]) : "images/passage.webp"}"/>
 <meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign) ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=8"/><script src="collection.js?v=8" defer></script></head>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=9"/><script src="collection.js?v=9" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -135,13 +135,16 @@ function foundersPage(
   <section id="details" class="inside" aria-label="Inside the Founder’s Edition">
     ${campaign.details
       .map(
-        (detail, i) => `<article>
+        (
+          detail,
+          i,
+        ) => `<article${detail.featureId ? ` class="feature" id="${detail.featureId}"` : ""}>
       <a href="${imagePath(detail)}" class="plate" data-detail="${i}" aria-label="Enlarge ${detail.name.toLowerCase()}" aria-haspopup="dialog">
         ${img(detail)}<span class="plus">${cross}</span>
       </a>
-      <p class="over">${detail.name} &nbsp; / &nbsp; ${detail.label}</p>
+      <div><p class="over">${detail.name} &nbsp; / &nbsp; ${detail.label}</p>
       <h2>${detail.title}</h2>
-      <p class="detail-copy">${detail.text}</p>
+      <p class="detail-copy">${detail.text}</p></div>
     </article>`,
       )
       .join("")}

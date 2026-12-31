@@ -74,9 +74,19 @@ test("all ten public designs have linked pages, correct study labels and local i
     assert.equal(page.includes(warning), Boolean(p.study));
     if (p.campaign) {
       assert(existsSync(base + "images/" + p.campaign.hero.file));
+      for (const detail of p.campaign.details) {
+        assert(existsSync(base + "images/" + detail.file), detail.file);
+        assert(page.includes("images/" + detail.file));
+      }
+      const copy = page.replace(/\s+/g, " ");
+      assert.match(
+        copy,
+        /inner layer made of ballistic fibre for both front panels/,
+      );
+      assert.match(copy, /woven para-aramid|weave of para-aramid/);
       assert.doesNotMatch(
-        page,
-        /ballistic|untested|protective|gothic|\bcross(es)?\b/i,
+        copy,
+        /ballistic(?! fibre\b)|(?:bullet|gun|stab|puncture)[ -]?(?:proof|resistan\w*)|untested|protective|gothic|\bcross(es)?\b/i,
       );
       assert(page.includes("FM-0001") && page.includes("FM-0002"));
       assert(home.includes(p.campaign.refrain));
