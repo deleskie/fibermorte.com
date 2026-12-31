@@ -12,7 +12,11 @@ export type Piece = {
   price: string;
   type: string;
   text: string;
-  campaign?: { hero: View; refrain: string };
+  campaign?: {
+    hero: View;
+    refrain: string;
+    details: (View & { label: string; title: string; text: string })[];
+  };
   edition?: { refrain: string; finish: string; run: string };
   views: View[];
   additional?: View;
@@ -49,8 +53,8 @@ const silver: View = {
 };
 const key: View = {
   name: "The Key",
-  file: "key.webp",
-  alt: "Fine openwork and a central rosette on the sterling silver pull",
+  file: "founder-key.webp",
+  alt: "The openwork sterling pull at the turn of the diagonal zip, just above the raw charcoal seam",
 };
 const opening = "Collection 01",
   archive = "Sanctuary";
@@ -258,18 +262,40 @@ export const pieces: Piece[] = [
       refrain: "We still had to find each other.",
       hero: {
         name: "At the gate",
-        file: "last-gate.webp",
-        alt: "A man in the black high-collared Founder’s Edition at the iron gates of a station at dusk",
+        file: "founder-gate.webp",
+        alt: "A man at the station gates in washed charcoal with a diagonal silver zip and fine raw seams",
       },
+      details: [
+        {
+          name: "Inside pocket",
+          label: "RF shielding",
+          file: "founder-pocket.webp",
+          alt: "A removable black roll-top phone sleeve in the charcoal inner pocket, marked by a single amber stitch",
+          title: "What you keep.",
+          text: "A removable Faraday sleeve sits inside the right panel. When the sleeve is folded shut, its conductive lining is designed to limit signals to and from your phone. Lift it out before washing.",
+        },
+        {
+          name: "Left cuff",
+          label: "NFC",
+          file: "founder-cuff.webp",
+          alt: "A slim circular NFC tag partly withdrawn from a small woven pocket inside the ribbed cuff",
+          title: "What you share.",
+          text: "Your contact card tonight, your latest work tomorrow. A programmable NFC tag in the left cuff shares your chosen link with a tap from a compatible phone.",
+        },
+      ],
     },
     views: [
       {
         name: "At the station",
-        file: "beyond.webp",
+        file: "founder-front.webp",
         alt: "A woman wearing the Founder’s Edition beneath the railway arch, the silver pull at her collar",
       },
       key,
-      back,
+      {
+        name: "Back",
+        file: "founder-back.svg",
+        alt: "The raw shoulder seam runs into a band of black tape above the silver Spine on washed charcoal.",
+      },
     ],
   },
 ];

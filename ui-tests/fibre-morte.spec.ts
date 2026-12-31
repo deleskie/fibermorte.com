@@ -181,11 +181,11 @@ for (const width of [320, 390, 820, 1440]) {
       );
       await expect(page.locator(".gate img")).toHaveAttribute(
         "src",
-        /last-gate/,
+        /founder-gate/,
       );
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
-        /beyond/,
+        /founder-front/,
       );
       await expect(page.locator("body")).not.toContainText(
         /\bcross(es)?\b|ballistic|untested|protective rating/i,
@@ -202,15 +202,39 @@ for (const width of [320, 390, 820, 1440]) {
       await page.reload();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
-        /key.webp/,
+        /founder-key.webp/,
       );
       await page.locator(".enlarge").click();
       await page.keyboard.press("ArrowRight");
       await expect(page.getByRole("dialog").locator("img")).toHaveAttribute(
         "src",
-        /offset-back/,
+        /founder-back/,
       );
       await page.keyboard.press("Escape");
+      await expect(page.locator(".views button")).toHaveCount(3);
+      await expect(page.locator("#details")).toContainText("Faraday sleeve");
+      await expect(page.locator("#details")).toContainText(
+        "programmable NFC tag",
+      );
+      const detail = page.getByRole("link", { name: "Enlarge inside pocket" });
+      await detail.click();
+      const opened = page.getByRole("dialog");
+      await expect(opened.locator("img")).toHaveAttribute(
+        "src",
+        /founder-pocket/,
+      );
+      await page.keyboard.press("ArrowRight");
+      await expect(opened.locator("img")).toHaveAttribute(
+        "src",
+        /founder-cuff/,
+      );
+      await page.keyboard.press("Escape");
+      await expect(detail).toBeFocused();
+      await expect(page.locator(".enlarge img")).toHaveAttribute(
+        "src",
+        /founder-back/,
+      );
+      await expect(page).toHaveURL(/founder.html\?view=2#key$/);
       await expect(page.locator(".commission-price")).toContainText(
         "$5,000 USD",
       );

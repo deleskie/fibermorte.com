@@ -705,6 +705,7 @@ header nav {
   border-color: var(--paper);
   text-decoration: none;
 }
+.inside,
 .keepers,
 .register {
   display: grid;
@@ -737,6 +738,7 @@ header nav {
   font-size: clamp(3rem, 5.35vw, 6.5rem);
   line-height: 0.99;
 }
+.inside .detail-copy,
 .key-story p:not(.over),
 .register-copy p:not(.prose) {
   max-width: 43ch;
@@ -746,9 +748,29 @@ header nav {
   margin: 1em 0 0;
   text-wrap: pretty;
 }
+.inside,
 .register {
   border-top: 1px solid var(--line);
 }
+.inside {
+  gap: clamp(24px, 4vw, 74px);
+  align-items: start;
+}
+.inside .plate {
+  aspect-ratio: 3/2;
+  cursor: zoom-in;
+}
+.inside .over {
+  margin-top: clamp(20px, 2.4vw, 42px);
+}
+.inside h2 {
+  font-size: clamp(2.25rem, 4.25vw, 5.25rem);
+  margin: 18px 0 0;
+}
+.inside .detail-copy {
+  max-width: 49ch;
+}
+
 .serials h2 {
   font-variant-numeric: tabular-nums;
   color: #e1dccf;
@@ -1246,6 +1268,7 @@ body:has(dialog[open]) {
   .founder .verse {
     font-size: clamp(1.24rem, 5.1vw, 1.75rem);
   }
+  .inside,
   .keepers,
   .register {
     grid-template-columns: minmax(0, 1fr);
@@ -1262,6 +1285,12 @@ body:has(dialog[open]) {
   }
   .key-story h2 {
     margin-bottom: 24px;
+  }
+  .inside {
+    gap: 50px;
+  }
+  .inside h2 {
+    font-size: clamp(2.2rem, 9vw, 4rem);
   }
   .register {
     gap: 25px;

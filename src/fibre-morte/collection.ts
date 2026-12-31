@@ -174,12 +174,18 @@ function product(root: HTMLElement) {
       (a, b) =>
         Number(!!photos[a].illustration) - Number(!!photos[b].illustration),
     );
+  // Interior features can be inspected without changing the selected garment view or its share link.
+  const details = piece.campaign?.details ?? [];
+  let detailIndex: number | null = null;
   function renderView() {
-    const v = photos[index];
+    const v: View = detailIndex === null ? photos[index] : details[detailIndex];
     big.src = imagePath(v);
     big.alt = v.alt;
     const folio = (n: number) => String(n).padStart(2, "0");
-    const count = `${folio(order.indexOf(index) + 1)} / ${folio(photos.length)}`;
+    const count =
+      detailIndex === null
+        ? `${folio(order.indexOf(index) + 1)} / ${folio(photos.length)}`
+        : `${folio(detailIndex + 1)} / ${folio(details.length)}`;
     info.textContent = v.illustration ? `${v.name} · ${count}` : count;
     resize(false);
     pan.style.setProperty("--detail-scale", String(v.scale ?? 1));
@@ -223,6 +229,11 @@ function product(root: HTMLElement) {
     if (viewer.open) renderView();
   }
   function step(by: number) {
+    if (detailIndex !== null) {
+      detailIndex = (detailIndex + by + details.length) % details.length;
+      renderView();
+      return;
+    }
     change(order[(order.indexOf(index) + by + order.length) % order.length]);
   }
   change(
@@ -237,9 +248,7 @@ function product(root: HTMLElement) {
       matchMedia("(max-width:760px)").matches ||
       enlarge.getBoundingClientRect().bottom < innerHeight * 0.45
     ) {
-      viewer.showModal();
-      renderView();
-      get(".close", viewer).focus();
+      openViewer(null);
     }
   }
   sizes.forEach((b, i) => (b.onclick = () => showBody(i, pose)));
@@ -247,11 +256,24 @@ function product(root: HTMLElement) {
   root
     .querySelectorAll<HTMLButtonElement>("[data-view]")
     .forEach((b) => (b.onclick = () => change(Number(b.dataset.view))));
-  enlarge.onclick = () => {
+  function openViewer(detail: number | null) {
+    detailIndex = detail;
     viewer.showModal();
     renderView();
     get(".close", viewer).focus();
-  };
+  }
+  enlarge.onclick = () => openViewer(null);
+  root
+    .querySelectorAll<HTMLAnchorElement>("[data-detail]")
+    .forEach((anchor) => {
+      anchor.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const detail = Number(anchor.dataset.detail);
+        if (!details[detail]) return;
+        e.preventDefault();
+        openViewer(detail);
+      };
+    });
   get(".close", viewer).onclick = () => viewer.close();
   // Native dialog close restores focus to the size, pose or photograph that opened it.
   get(".prev").onclick = () => step(-1);

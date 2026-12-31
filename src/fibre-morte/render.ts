@@ -29,7 +29,7 @@ const page = (
 <meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.campaign?.hero ?? p.views[0]) : "images/passage.webp"}"/>
 <meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign) ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=7"/><script src="collection.js?v=7" defer></script></head>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=8"/><script src="collection.js?v=8" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -60,7 +60,7 @@ function card(p: Piece) {
 }
 function album(p: Piece, label: string) {
   return `<article id="${p.id}" class="album ${p.id}"><a class="plate" href="${link(p)}" aria-label="Inspect ${p.title}">${img(p.views[0])}<span class="plus">${cross}</span></a><div class="album-copy"><p class="over">${label}</p><h2>${p.title}</h2>
- <p class="edition-price">${p.price} USD &nbsp; / &nbsp; ${p.campaign ? "OFFSET" : p.type}</p>${description(p)}
+ <p class="edition-price">${p.price} USD &nbsp; / &nbsp; ${p.campaign ? "Washed charcoal" : p.type}</p>${description(p)}
  <a class="under" href="${link(p)}">Explore ${p.title}</a></div></article>`;
 }
 function home() {
@@ -132,6 +132,20 @@ function foundersPage(
     </div>
     ${gallery}
   </section>
+  <section id="details" class="inside" aria-label="Inside the Founder’s Edition">
+    ${campaign.details
+      .map(
+        (detail, i) => `<article>
+      <a href="${imagePath(detail)}" class="plate" data-detail="${i}" aria-label="Enlarge ${detail.name.toLowerCase()}" aria-haspopup="dialog">
+        ${img(detail)}<span class="plus">${cross}</span>
+      </a>
+      <p class="over">${detail.name} &nbsp; / &nbsp; ${detail.label}</p>
+      <h2>${detail.title}</h2>
+      <p class="detail-copy">${detail.text}</p>
+    </article>`,
+      )
+      .join("")}
+  </section>
   <section class="register" id="commission" aria-labelledby="register-title">
     <div class="serials">
       <p class="over">The first two &nbsp; / &nbsp; Reserved</p>
@@ -139,8 +153,8 @@ function foundersPage(
     </div>
     <div class="register-copy">
       <p class="prose">The first two belong to the founders.</p>
-      <p>Each OFFSET hoodie is fitted to its wearer and finished by hand. Turn the .925 sterling silver pull over to find the Spine and your number.</p>
-      <p>That number appears again on a signed archive card, tucked inside the case.</p>
+      <p>Washed charcoal, fitted to you and finished by hand. A fine raw seam sweeps across the shoulders and meets the diagonal OFFSET zip just below the collar.</p>
+      <p>Turn the .925 sterling silver pull over. Your number sits beside the Spine. You’ll find it again on the signed archive card inside the case.</p>
       <div class="commission-price"><span>${p.price} USD</span><span>Private commission · Preview</span></div>
       <div class="product-links">${share}<a class="under" href="./#archives">The First Coat</a><a class="under" href="./#founder">All pieces</a></div>
     </div>
@@ -182,6 +196,14 @@ export async function render() {
   writeFileSync(
     base + "images/offset-back.svg",
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="1024" viewBox="0 0 768 1024"><image width="768" height="1024" xlink:href="data:image/webp;base64,${back}"/><path transform="translate(288.77 745.98) scale(.2752)" fill="#ebebeb" d="${mark}"/></svg>`,
+  );
+  // The Founder's shoulder yoke and tape end at different positions from standard OFFSET.
+  const charcoal = readFileSync("src/fibre-morte/founder-rear.webp").toString(
+    "base64",
+  );
+  writeFileSync(
+    base + "images/founder-back.svg",
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1086" height="1448" viewBox="0 0 1086 1448"><image width="1086" height="1448" xlink:href="data:image/webp;base64,${charcoal}"/><path transform="translate(527.5 1072) scale(.30)" d="${mark}" fill="#d9d2c4"/></svg>`,
   );
   for (const p of [undefined, ...pieces]) {
     writeFileSync(
