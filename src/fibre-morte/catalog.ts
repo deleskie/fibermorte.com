@@ -12,6 +12,7 @@ export type Piece = {
   price: string;
   type: string;
   text: string;
+  edition?: string;
   views: View[];
   additional?: View;
   chapter: "Collection 01" | "Sacrament 001" | "Sanctuary";
@@ -60,12 +61,12 @@ export const pieces: Piece[] = [
     chapter: opening,
     cut: "offset",
     additional: {
-      name: "Portrait",
+      name: "Funnel collar",
       file: "offset-passage.webp",
       alt: "A woman in OFFSET with the silver zip running from the folded collar to the hem",
     },
     type: "Asymmetric zip-up",
-    text: "The collar folds across the throat. On the back, a strip of black tape stops just above the hem. The silver Spine picks up the line.",
+    text: "A silver zip cuts across the chest into a high, folded collar. At the back, the silver Spine sits just below a single line of black tape.",
     views: [
       collar,
       front,
@@ -84,12 +85,12 @@ export const pieces: Piece[] = [
     chapter: opening,
     cut: "relay",
     additional: {
-      name: "Portrait",
+      name: "Hood up",
       file: "relay-passage.webp",
       alt: "A woman wearing RELAY Carbon with the hood up and the silver cross at her sleeve",
     },
     type: "Raw-edge pullover",
-    text: "A fine raw edge follows the shoulders and the pocket openings. Two orange stitches mark the pocket. A small cross hangs from the sleeve zip.",
+    text: "Washed charcoal with a fine raw edge across the shoulders. Two orange stitches frame the pocket. A silver cross hangs from the sleeve zip.",
     views: [
       {
         name: "Sleeve",
@@ -120,11 +121,11 @@ export const pieces: Piece[] = [
     chapter: opening,
     type: "RELAY map T-shirt",
     additional: {
-      name: "Studio",
+      name: "Full map",
       file: "map-1.webp",
       alt: "Studio view of the map and copper Spine on the back of The Way Back",
     },
-    text: "A single orange thread runs from the shoulder blades through the street grid. It turns at the left hip and comes into view just above the front hem.",
+    text: "An orange thread slips through the street grid on the back. Follow it around the left hip to the front hem.",
     views: [
       {
         name: "Back",
@@ -150,16 +151,17 @@ export const pieces: Piece[] = [
     title: "Dead Reckoning",
     price: "$295",
     chapter: "Sacrament 001",
-    type: "Smoke crystal tee",
-    text: "From a distance, a skull. Up close, streets traced in smoke and a river edged in light. The last route out burns amber. Planned as 50 numbered pieces, each with a matching archive card.",
+    type: "Black cotton T-shirt",
+    edition: "50 numbered pieces, each with a matching archive card.",
+    text: "A skull in profile, traced in clear and smoke crystal. A single amber line follows the river beyond the city wall.",
     views: [
       {
-        name: "Portrait I",
+        name: "Tattooed sleeve",
         file: "smoke-tour.webp",
         alt: "A long-haired man with a full raven and rose tattoo sleeve wears the crystal skull tee",
       },
       {
-        name: "Portrait II",
+        name: "Platinum hair",
         file: "smoke-passage.webp",
         alt: "A woman with platinum hair wearing the loose black tee with its smoke and amber crystal skull",
       },
@@ -169,9 +171,9 @@ export const pieces: Piece[] = [
         alt: "Sparse smoke and amber crystal lines trace a skull in profile on black cotton",
       },
       {
-        name: "Crystals",
+        name: "Amber line",
         file: "smoke.webp",
-        alt: "Smoke, clear and amber stones in the planned artwork",
+        alt: "An amber line runs beside the skull in clear and smoke crystal",
         scale: 1.98,
         pos: "51% 42%",
       },
@@ -184,7 +186,7 @@ export const pieces: Piece[] = [
     type: "Tonal tee",
     chapter: archive,
     study: "Point puncture study",
-    text: "A tonal line runs from the collar to the hem. This early concept explores how a second layer might change the fall of the cotton.",
+    text: "Black thread on black cotton. A single diagonal seam runs from collar to hem.",
     views: [
       {
         name: "Silhouette",
@@ -207,7 +209,7 @@ export const pieces: Piece[] = [
     type: "OFFSET zip-up",
     chapter: archive,
     study: "Point puncture study",
-    text: "The first jacket study takes the diagonal collar and uninterrupted back line from OFFSET. It asks how much structure the interior can carry while keeping the shape.",
+    text: "The diagonal collar and clean back of OFFSET, cut to allow for a more structured lining.",
     views: [shell, front, back],
   },
   {
@@ -217,7 +219,7 @@ export const pieces: Piece[] = [
     type: "OFFSET zip-up",
     chapter: archive,
     study: "Stab resistance study",
-    text: "The collar opens on the diagonal. This separate study considers how a proposed inner layer moves when the wearer reaches forward or sits.",
+    text: "A diagonal opening at the throat. The cut leaves room across the shoulders to reach forward.",
     views: [collar, shell, back],
   },
   {
@@ -227,17 +229,17 @@ export const pieces: Piece[] = [
     type: "OFFSET zip-up",
     chapter: archive,
     study: "Ballistic study",
-    text: "The central question is proportion. Could the same black outer silhouette accommodate a different interior and retain the drape of the original?",
+    text: "A heavier inner layer under the soft drape of OFFSET. The outer silhouette stays the same.",
     views: [back, front, shell],
   },
   {
     id: "custom",
     title: "OFFSET / Atelier",
     price: "$2,495",
-    type: "Extra-premium zip-up",
+    type: "Custom hardware",
     chapter: archive,
     study: "Ballistic study · Custom finish",
-    text: "A proposal for individually finished hardware on the OFFSET silhouette. A faceted cross catches light against the matte black zip.",
+    text: "A faceted cross against a matte black zip. An individual finish for each commission.",
     views: [silver, front, back],
   },
   {
@@ -247,7 +249,7 @@ export const pieces: Piece[] = [
     type: "Private commission",
     chapter: archive,
     study: "Ballistic study · Private commission",
-    text: "The first two would belong to the founders. A Gothic cross in .925 sterling silver would carry a serial number on its reverse. Each hand-finished piece would be fitted to its wearer and paired with a signed archive card.",
+    text: "A Gothic cross in .925 sterling silver, numbered on the reverse. Each private commission pairs a fitted OFFSET with a signed archive card. The first two numbers are reserved for the founders.",
     views: [key, front, back],
   },
 ];
@@ -261,7 +263,7 @@ export function media(p: Piece): View[] {
     ...["S", "L", "3XL", "5XL"].flatMap((size, i) =>
       ["Standing", "Seated"].map((pose, j) => ({
         name: size + " · " + pose,
-        alt: `${p.title} on a ${pose.toLowerCase()} model, ${size} styling concept`,
+        alt: `${p.title} fit illustration, ${size}, ${pose.toLowerCase()}`,
         file: `${p.id}-study-fit-${(2 * i + j + 4) % 8}.webp`,
         illustration: true,
       })),

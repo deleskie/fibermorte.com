@@ -28,7 +28,7 @@ for (const width of [320, 390, 820, 1280]) {
     }
     await page.getByRole("link", { name: "Explore OFFSET" }).click();
     await expect(page).toHaveURL(/offset.html.*view=2/);
-    const photo = page.getByRole("button", { name: "Enlarge Back photograph" });
+    const photo = page.getByRole("button", { name: "Enlarge Back view" });
     await photo.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.locator("img")).toHaveAttribute(
@@ -42,7 +42,7 @@ for (const width of [320, 390, 820, 1280]) {
     );
     await page.keyboard.press("Escape");
     await expect(
-      page.getByRole("button", { name: "Enlarge Open photograph" }),
+      page.getByRole("button", { name: "Enlarge Open view" }),
     ).toBeFocused();
     await widthCheck();
     await expect(
@@ -102,15 +102,18 @@ for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(url);
       const card = page.locator("#relay");
-      await card.getByRole("button", { name: "Portrait", exact: true }).click();
-      await expect(card.locator("img")).toHaveAttribute("src", /relay-passage/);
+      await card.getByRole("button", { name: "Hood up", exact: true }).click();
+      await expect(card.locator(".plate img")).toHaveAttribute(
+        "src",
+        /relay-passage/,
+      );
       await card.getByRole("link", { name: "View piece" }).click();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
         /relay-passage/,
       );
       await expect(
-        page.getByRole("button", { name: "Portrait", exact: true }),
+        page.getByRole("button", { name: "Hood up", exact: true }),
       ).toHaveAttribute("aria-pressed", "true");
       await expect(
         page.evaluate(() => document.documentElement.scrollWidth),
@@ -121,22 +124,38 @@ for (const width of [320, 1280]) {
         /relay-study-fit-4/,
       );
       await page.goto(url + "smoke.html");
+      const thumbnails = page.locator(".views button");
+      await expect(thumbnails).toHaveCount(4);
+      await expect(page.locator(".views")).toHaveText("");
+      await expect(page.locator("body")).not.toContainText(
+        /\bAI\b|portrait|styling study/i,
+      );
+      await expect(page.locator(".gallery-note")).toHaveClass(/sr-only/);
+      await expect(page.getByText(/50 numbered pieces/)).toBeVisible();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
         /smoke-tour/,
       );
       await page
-        .getByRole("button", { name: "Portrait II", exact: true })
+        .getByRole("button", { name: "Platinum hair", exact: true })
         .click();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
         /smoke-passage/,
       );
-      await page.getByRole("button", { name: "Crystals", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Amber line", exact: true })
+        .click();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
         /smoke.webp/,
       );
+      await expect(page).toHaveURL(/smoke.html.*view=3/);
+      await page.locator(".enlarge").click();
+      await expect(page.locator(".count")).toHaveText("04 / 04");
+      await page.keyboard.press("ArrowRight");
+      await expect(page.locator(".count")).toHaveText("01 / 04");
+      await page.keyboard.press("Escape");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

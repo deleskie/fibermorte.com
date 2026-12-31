@@ -101,10 +101,10 @@ function homepage() {
       );
       extra.textContent = extra.hidden
         ? ""
-        : views[n].name + (views[n].illustration ? " · AI study" : "");
+        : views[n].name + (views[n].illustration ? " · Illustrated fit" : "");
       const fit = el.querySelector<HTMLAnchorElement>("[data-fit]");
       if (fit) fit.href = "fit/?cut=" + p.id + "&view=" + n;
-      setPhoto(get<HTMLImageElement>("img", el), views[n]);
+      setPhoto(get<HTMLImageElement>(".plate img", el), views[n]);
       buttons.forEach((b) =>
         b.setAttribute("aria-pressed", String(Number(b.dataset.view) === n)),
       );
@@ -174,7 +174,9 @@ function product(root: HTMLElement) {
     const v = photos[index];
     big.src = imagePath(v);
     big.alt = v.alt;
-    info.textContent = `${order.indexOf(index) + 1} / ${photos.length}   ·   ${v.name}${v.illustration ? " · AI study" : ""}`;
+    const folio = (n: number) => String(n).padStart(2, "0");
+    const count = `${folio(order.indexOf(index) + 1)} / ${folio(photos.length)}`;
+    info.textContent = v.illustration ? `${v.name} · ${count}` : count;
     resize(false);
     pan.style.setProperty("--detail-scale", String(v.scale ?? 1));
     pan.style.setProperty("--detail-center", v.pos ?? "center");
@@ -195,15 +197,17 @@ function product(root: HTMLElement) {
     );
     poses.forEach((b, i) => b.setAttribute("aria-pressed", String(i === pose)));
     setPhoto(hero, photo);
-    enlarge.setAttribute("aria-label", "Enlarge " + photo.name + " photograph");
+    enlarge.setAttribute("aria-label", "Enlarge " + photo.name + " view");
+    enlarge.setAttribute("aria-description", photo.alt);
     root
       .querySelectorAll<HTMLButtonElement>("[data-view]")
       .forEach((b) =>
         b.setAttribute("aria-pressed", String(Number(b.dataset.view) === n)),
       );
     const caption = get(".gallery-note");
+    caption.classList.toggle("sr-only", !photo.illustration);
     caption.textContent = photo.illustration
-      ? photo.name + " · AI styling study"
+      ? photo.name + " · Illustrated fit"
       : photo.alt;
     save(id, n);
     const url = productUrl(id, n);

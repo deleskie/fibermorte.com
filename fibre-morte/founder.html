@@ -17,8 +17,8 @@
     />
     <meta name="theme-color" content="#101113" />
     <link rel="icon" href="images/spine.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="collection.css?v=3" />
-    <script src="collection.js?v=3" defer></script>
+    <link rel="stylesheet" href="collection.css?v=4" />
+    <script src="collection.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip" href="#piece">Skip to piece</a>
@@ -58,11 +58,7 @@
             <span>$5,000 USD</span>
           </div>
           <div class="gallery">
-            <button
-              type="button"
-              class="plate enlarge"
-              aria-label="Enlarge photograph"
-            >
+            <button type="button" class="plate enlarge" aria-label="Enlarge image">
               <img
                 src="images/key.webp"
                 alt="A sculpted Gothic cross with openwork detail, proposed sterling finish"
@@ -82,11 +78,48 @@
               ></span>
             </button>
             <div class="views" role="group" aria-label="Founder’s Edition view">
-              <button type="button" data-view="0" aria-pressed="true">The Key</button
-              ><button type="button" data-view="1" aria-pressed="false">Front</button
-              ><button type="button" data-view="2" aria-pressed="false">Back</button>
+              <button
+                type="button"
+                data-view="0"
+                aria-label="The Key"
+                aria-pressed="true"
+              >
+                <span
+                  ><img
+                    src="images/key.webp"
+                    alt=""
+                    loading="lazy"
+                    style="--magnify: 1; --origin: 50% 50%"
+                /></span></button
+              ><button
+                type="button"
+                data-view="1"
+                aria-label="Front"
+                aria-pressed="false"
+              >
+                <span
+                  ><img
+                    src="images/offset-0.webp"
+                    alt=""
+                    loading="lazy"
+                    style="--magnify: 1; --origin: 50% 50%"
+                /></span></button
+              ><button
+                type="button"
+                data-view="2"
+                aria-label="Back"
+                aria-pressed="false"
+              >
+                <span
+                  ><img
+                    src="images/offset-back.svg"
+                    alt=""
+                    loading="lazy"
+                    style="--magnify: 1; --origin: 50% 50%"
+                /></span>
+              </button>
             </div>
-            <div class="gallery-note" aria-live="polite"></div>
+            <div class="gallery-note" role="status" aria-atomic="true"></div>
           </div>
           <div class="product-text">
             <p class="kind">Ballistic study · Private commission</p>
@@ -95,16 +128,12 @@
               protection. Orders and commissions are closed.
             </p>
             <p class="prose">
-              The first two would belong to the founders. A Gothic cross in .925
-              sterling silver would carry a serial number on its reverse. Each
-              hand-finished piece would be fitted to its wearer and paired with a
-              signed archive card.
+              A Gothic cross in .925 sterling silver, numbered on the reverse. Each
+              private commission pairs a fitted OFFSET with a signed archive card. The
+              first two numbers are reserved for the founders.
             </p>
 
-            <p class="note">
-              Shared silhouette and hardware studies. The proposed interiors are
-              untested. Proposed price in USD.
-            </p>
+            <p class="note">Proposed price. Outer design shown.</p>
             <div class="product-links">
               <button class="share" type="button">
                 <svg
@@ -134,7 +163,7 @@
           <button class="zoom" type="button">Zoom in</button
           ><button type="button" class="close" aria-label="Close viewer">✕</button>
         </div>
-        <div class="pan" tabindex="0" aria-label="Photograph"><img alt="" /></div>
+        <div class="pan" tabindex="0" aria-label="Image"><img alt="" /></div>
         <div class="viewer-bar">
           <button type="button" class="prev" aria-label="Previous view">←</button
           ><span aria-live="polite" class="count"></span
