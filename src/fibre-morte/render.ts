@@ -1,5 +1,6 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { format } from "prettier";
+import { routeStudy, sampleRecord } from "./founder";
 import {
   pieces,
   media,
@@ -29,7 +30,7 @@ const page = (
 <meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.campaign?.hero ?? p.views[0]) : "images/passage.webp"}"/>
 <meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign) ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=9"/><script src="collection.js?v=9" defer></script></head>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=10"/><script src="collection.js?v=10" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -120,7 +121,10 @@ function foundersPage(
       <p class="over">Sanctuary 06 &nbsp; / &nbsp; Private commission</p>
       <h1 id="founders-title">Founder’s <em>Edition</em></h1>
       ${description(p)}
-      <a class="gate-link" href="#key">The Key <span aria-hidden="true">↓</span></a>
+      <div class="gate-links">
+        <a class="gate-link" href="#key">The Key <span aria-hidden="true">↓</span></a>
+        <a class="gate-link" href="#flash">Try the flash <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
   <section id="key" class="keepers" aria-labelledby="key-title">
@@ -132,19 +136,22 @@ function foundersPage(
     </div>
     ${gallery}
   </section>
+  ${routeStudy}
   <section id="details" class="inside" aria-label="Inside the Founder’s Edition">
     ${campaign.details
       .map(
         (
           detail,
           i,
-        ) => `<article${detail.featureId ? ` class="feature" id="${detail.featureId}"` : ""}>
+        ) => `<article id="${detail.id}"${detail.feature ? ' class="feature"' : ""}>
       <a href="${imagePath(detail)}" class="plate" data-detail="${i}" aria-label="Enlarge ${detail.name.toLowerCase()}" aria-haspopup="dialog">
         ${img(detail)}<span class="plus">${cross}</span>
       </a>
       <div><p class="over">${detail.name} &nbsp; / &nbsp; ${detail.label}</p>
       <h2>${detail.title}</h2>
-      <p class="detail-copy">${detail.text}</p></div>
+      <p class="detail-copy">${detail.text}</p>
+      ${detail.id === "hem" ? '<button type="button" class="under" aria-haspopup="dialog" aria-controls="record" hidden>Open the sample record <span aria-hidden="true">↗</span></button>' : ""}
+      </div>
     </article>`,
       )
       .join("")}
@@ -162,6 +169,7 @@ function foundersPage(
       <div class="product-links">${share}<a class="under" href="./#archives">The First Coat</a><a class="under" href="./#founder">All pieces</a></div>
     </div>
   </section>
+  ${sampleRecord}
   ${viewer(p)}
   </div>`;
 }

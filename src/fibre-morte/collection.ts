@@ -142,9 +142,50 @@ function homepage() {
     io.observe(thread);
   }
 }
+function foundersDetails(root: HTMLElement) {
+  const actions = get(".way-actions", root);
+  const trigger = get<HTMLButtonElement>(".fire", actions);
+  const scene = get("figure#reflection", root);
+  const placements =
+    actions.querySelectorAll<HTMLButtonElement>("[data-route]");
+  let lit = false;
+
+  function showRoute() {
+    const hip = scene.dataset.placement === "hip";
+    scene.classList.toggle("lit", lit);
+    get("span", trigger).textContent = lit ? "Turn flash off" : "Fire flash";
+    for (const choice of placements) {
+      choice.setAttribute(
+        "aria-pressed",
+        String(choice.dataset.route === scene.dataset.placement),
+      );
+    }
+    get("figcaption", scene).textContent =
+      `${lit ? "Flash" : "Ambient"} / ${hip ? "To hip" : "On tape"}`;
+    get("#route-title", scene).textContent =
+      `A ${lit ? "silver reflective" : "subtle black"} route runs ${hip ? "from the centre tape to the left hip" : "down the black centre tape"} of the charcoal hoodie.`;
+  }
+  trigger.onclick = () => {
+    lit = !lit;
+    showRoute();
+  };
+  for (const choice of placements) {
+    choice.onclick = () => {
+      scene.dataset.placement = choice.dataset.route;
+      showRoute();
+    };
+  }
+  actions.hidden = false;
+  const record = get<HTMLDialogElement>("#record", root);
+  const open = get<HTMLButtonElement>('[aria-controls="record"]', root);
+  open.onclick = () => record.showModal();
+  open.hidden = false;
+}
+
 function product(root: HTMLElement) {
   const id = root.dataset.id!;
   const piece = pieces.find((p) => p.id === id)!;
+  if (piece.campaign && root.querySelector("#flash")) foundersDetails(root);
   const photos = media(piece);
   const viewer = get<HTMLDialogElement>(".viewer"),
     pan = get(".pan"),

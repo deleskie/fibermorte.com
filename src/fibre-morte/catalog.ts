@@ -19,7 +19,8 @@ export type Piece = {
       label: string;
       title: string;
       text: string;
-      featureId?: string;
+      id: string;
+      feature?: boolean;
     })[];
   };
   edition?: { refrain: string; finish: string; run: string };
@@ -272,6 +273,25 @@ export const pieces: Piece[] = [
       },
       details: [
         {
+          id: "vent",
+          name: "Back yoke",
+          label: "Vent",
+          file: "founder-vent.webp",
+          alt: "A fine black mesh vent beneath the lifted raw shoulder seam, held with a single amber stitch",
+          title: "Just beneath the seam.",
+          text: "Reach forward and the raw edge across the shoulders lifts. A strip of black mesh beneath it gives warm air a way out.",
+        },
+        {
+          id: "hem",
+          name: "Inside hem",
+          label: "NFC",
+          file: "founder-hem.webp",
+          alt: "The number FM-0001 woven in ivory on a black label above the ribbed hem",
+          title: "A number with a past.",
+          text: "Turn over the silver pull. The same number is woven into the hem. Tap the label with your phone to see how the piece was made and every time it came back to us.",
+        },
+        {
+          id: "pocket",
           name: "Inside pocket",
           label: "RF shielding",
           file: "founder-pocket.webp",
@@ -280,6 +300,7 @@ export const pieces: Piece[] = [
           text: "A removable Faraday sleeve sits inside the right panel. When the sleeve is folded shut, its conductive lining is designed to limit signals to and from your phone. Lift it out before washing.",
         },
         {
+          id: "cuff",
           name: "Left cuff",
           label: "NFC",
           file: "founder-cuff.webp",
@@ -290,7 +311,8 @@ export const pieces: Piece[] = [
         {
           name: "Front panels",
           label: "Interlining",
-          featureId: "weave",
+          id: "weave",
+          feature: true,
           file: "founder-weave.webp",
           alt: "Black jersey folded back beside the silver zip to reveal a golden para-aramid weave over washed charcoal",
           title: "The last seam.",

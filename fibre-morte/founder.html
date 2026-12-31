@@ -20,8 +20,8 @@
     />
     <meta name="theme-color" content="#101113" />
     <link rel="icon" href="images/spine.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="collection.css?v=9" />
-    <script src="collection.js?v=9" defer></script>
+    <link rel="stylesheet" href="collection.css?v=10" />
+    <script src="collection.js?v=10" defer></script>
   </head>
   <body>
     <a class="skip" href="#piece">Skip to piece</a>
@@ -65,9 +65,14 @@
               <span>We melted down the keys.</span>
               <em>We still had to find each other.</em>
             </p>
-            <a class="gate-link" href="#key"
-              >The Key <span aria-hidden="true">↓</span></a
-            >
+            <div class="gate-links">
+              <a class="gate-link" href="#key"
+                >The Key <span aria-hidden="true">↓</span></a
+              >
+              <a class="gate-link" href="#flash"
+                >Try the flash <span aria-hidden="true">↓</span></a
+              >
+            </div>
           </div>
         </section>
         <section id="key" class="keepers" aria-labelledby="key-title">
@@ -148,16 +153,196 @@
             <div class="gallery-note" role="status" aria-atomic="true"></div>
           </div>
         </section>
+
+        <section id="flash" class="way-out" aria-labelledby="way-title">
+          <div class="way-copy">
+            <p class="over">The Archives &nbsp; / &nbsp; The map</p>
+            <h2 id="way-title">The way <em>out.</em></h2>
+            <p class="prose verse">
+              You see the coat.<br />The camera sees the way out.
+            </p>
+            <p class="way-story">
+              The first map was sewn beneath a strip of black tape. A trace of it
+              remains. In a flash photograph, the route comes back in silver.
+            </p>
+            <div class="way-actions" hidden>
+              <button type="button" class="fire" aria-controls="reflection">
+                <svg width="16" height="19" viewBox="0 0 20 24" aria-hidden="true">
+                  <path d="M11.5 1 3 14h6L8 23 17 9h-6z" fill="currentColor" />
+                </svg>
+                <span>Fire flash</span>
+              </button>
+              <div class="placements" role="group" aria-label="Route placement">
+                <button
+                  type="button"
+                  data-route="hip"
+                  aria-pressed="true"
+                  aria-controls="reflection"
+                >
+                  To hip
+                </button>
+                <button
+                  type="button"
+                  data-route="tape"
+                  aria-pressed="false"
+                  aria-controls="reflection"
+                >
+                  On tape
+                </button>
+              </div>
+              <p class="note">Try both routes under simulated flash.</p>
+            </div>
+          </div>
+          <figure id="reflection" data-placement="hip">
+            <svg
+              viewBox="66 415 956 744"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-labelledby="route-title"
+            >
+              <title id="route-title">
+                A subtle black route runs from the centre tape to the left hip of the
+                charcoal hoodie.
+              </title>
+              <defs>
+                <linearGradient id="silver-thread" x1="0" x2=".32" y1="0" y2="1">
+                  <stop stop-color="#dce0e4" />
+                  <stop offset=".35" stop-color="#fffefa" />
+                  <stop offset=".67" stop-color="#d0d7de" />
+                  <stop offset="1" stop-color="#f9f9f7" />
+                </linearGradient>
+                <radialGradient id="reflected-light">
+                  <stop stop-color="#e2ebf7" stop-opacity=".18" />
+                  <stop offset=".68" stop-color="#e0eafa" stop-opacity=".07" />
+                  <stop offset="1" stop-color="#d3e6ff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <image width="1086" height="1448" href="images/founder-back.svg" />
+              <ellipse
+                class="reflected"
+                fill="url(#reflected-light)"
+                cx="488"
+                cy="811"
+                rx="510"
+                ry="558"
+              />
+              <g class="trace to-hip">
+                <path
+                  d="M546 710V740L537 749M527 754 501 774 488 827 445 855 449 908 431 943 430 978 424 992 400 1010 388 1025 383 1057 364 1070 364 1084"
+                />
+                <path
+                  d="M534 701H557M534 709H557M534 717H541M551 717H557"
+                  stroke-width="2.4"
+                />
+                <circle cx="364" cy="1089" r="4.5" />
+              </g>
+              <g class="trace on-tape">
+                <path
+                  d="M546 699V726L538 734V788L553 803V842L545 850V886L539 892V919L553 933V979L546 986V1045"
+                  stroke-width="3"
+                />
+                <path
+                  d="M534 691H557M534 699H557M534 707H542M550 707H557"
+                  stroke-width="2.4"
+                />
+                <circle cx="546" cy="1050" r="4.5" />
+              </g>
+            </svg>
+            <figcaption class="kind" aria-live="polite" aria-atomic="true">
+              Ambient / To hip
+            </figcaption>
+          </figure>
+        </section>
         <section
           id="details"
           class="inside"
           aria-label="Inside the Founder’s Edition"
         >
-          <article>
+          <article id="vent">
+            <a
+              href="images/founder-vent.webp"
+              class="plate"
+              data-detail="0"
+              aria-label="Enlarge back yoke"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="images/founder-vent.webp"
+                alt="A fine black mesh vent beneath the lifted raw shoulder seam, held with a single amber stitch"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%"
+              /><span class="plus"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path d="M4 12h16M12 4v16" /></svg
+              ></span>
+            </a>
+            <div>
+              <p class="over">Back yoke &nbsp; / &nbsp; Vent</p>
+              <h2>Just beneath the seam.</h2>
+              <p class="detail-copy">
+                Reach forward and the raw edge across the shoulders lifts. A strip of
+                black mesh beneath it gives warm air a way out.
+              </p>
+            </div>
+          </article>
+          <article id="hem">
+            <a
+              href="images/founder-hem.webp"
+              class="plate"
+              data-detail="1"
+              aria-label="Enlarge inside hem"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="images/founder-hem.webp"
+                alt="The number FM-0001 woven in ivory on a black label above the ribbed hem"
+                loading="lazy"
+                style="--magnify: 1; --origin: 50% 50%"
+              /><span class="plus"
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <path d="M4 12h16M12 4v16" /></svg
+              ></span>
+            </a>
+            <div>
+              <p class="over">Inside hem &nbsp; / &nbsp; NFC</p>
+              <h2>A number with a past.</h2>
+              <p class="detail-copy">
+                Turn over the silver pull. The same number is woven into the hem. Tap
+                the label with your phone to see how the piece was made and every time
+                it came back to us.
+              </p>
+              <button
+                type="button"
+                class="under"
+                aria-haspopup="dialog"
+                aria-controls="record"
+                hidden
+              >
+                Open the sample record <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+          <article id="pocket">
             <a
               href="images/founder-pocket.webp"
               class="plate"
-              data-detail="0"
+              data-detail="2"
               aria-label="Enlarge inside pocket"
               aria-haspopup="dialog"
             >
@@ -189,11 +374,11 @@
               </p>
             </div>
           </article>
-          <article>
+          <article id="cuff">
             <a
               href="images/founder-cuff.webp"
               class="plate"
-              data-detail="1"
+              data-detail="3"
               aria-label="Enlarge left cuff"
               aria-haspopup="dialog"
             >
@@ -225,11 +410,11 @@
               </p>
             </div>
           </article>
-          <article class="feature" id="weave">
+          <article id="weave" class="feature">
             <a
               href="images/founder-weave.webp"
               class="plate"
-              data-detail="2"
+              data-detail="4"
               aria-label="Enlarge front panels"
               aria-haspopup="dialog"
             >
@@ -300,6 +485,49 @@
             </div>
           </div>
         </section>
+
+        <dialog id="record" aria-labelledby="record-number">
+          <div class="record-head">
+            <span class="kind">Sample record</span>
+            <form method="dialog">
+              <button type="submit" aria-label="Close record" autofocus>✕</button>
+            </form>
+          </div>
+          <img
+            src="images/founder-key.webp"
+            alt="The silver pull at the turn of the diagonal zip"
+            loading="lazy"
+          />
+          <div class="record-body">
+            <h2 id="record-number">FM-0001</h2>
+            <dl>
+              <div>
+                <dt>Series</dt>
+                <dd>Founder’s Edition</dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Washed charcoal</dd>
+              </div>
+              <div>
+                <dt>Interlining</dt>
+                <dd>Woven para-aramid</dd>
+              </div>
+              <div>
+                <dt>The Key</dt>
+                <dd>.925 sterling silver</dd>
+              </div>
+              <div>
+                <dt>First fitting</dt>
+                <dd>Awaiting sample</dd>
+              </div>
+              <div>
+                <dt>Repairs</dt>
+                <dd>No entries yet</dd>
+              </div>
+            </dl>
+          </div>
+        </dialog>
         <noscript
           ><a href="images/founder-key.webp">The Key</a> ·
           <a href="images/founder-back.svg">Back</a></noscript

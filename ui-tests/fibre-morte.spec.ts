@@ -195,7 +195,7 @@ for (const width of [320, 390, 820, 1440]) {
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBeLessThanOrEqual(width);
       await checkWidth();
-      await page.locator(".gate-link").click();
+      await page.getByRole("link", { name: "The Key", exact: true }).click();
       await expect(page).toHaveURL(/founder.html#key$/);
       await page.getByRole("button", { name: "The Key", exact: true }).click();
       await expect(page).toHaveURL(/founder.html\?view=1#key$/);
@@ -236,7 +236,14 @@ for (const width of [320, 390, 820, 1440]) {
         "src",
         /founder-weave/,
       );
-      await expect(opened.locator(".count")).toHaveText("03 / 03");
+      await expect(opened.locator(".count")).toHaveText("05 / 05");
+      for (const image of ["founder-vent", "founder-hem"]) {
+        await page.keyboard.press("ArrowRight");
+        await expect(opened.locator("img")).toHaveAttribute(
+          "src",
+          "images/" + image + ".webp",
+        );
+      }
       await page.keyboard.press("Escape");
       await expect(detail).toBeFocused();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
@@ -251,4 +258,49 @@ for (const width of [320, 390, 820, 1440]) {
       await checkWidth();
     },
   );
+  test("Reflective route and garment record at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(url + "founder.html");
+    await page.getByRole("link", { name: "Try the flash" }).click();
+    await expect(page).toHaveURL(/founder\.html#flash$/);
+    const figure = page.locator("#reflection");
+    const flash = page.getByRole("button", { name: "Fire flash" });
+    const hip = page.getByRole("button", { name: "To hip" });
+    const tape = page.getByRole("button", { name: "On tape" });
+    await expect(figure).toBeInViewport({ ratio: 0.7 });
+    await expect(flash).toBeInViewport();
+    await expect(figure.locator(".reflected")).toBeHidden();
+    await flash.click();
+    await expect(figure.locator(".reflected")).toBeVisible();
+    await expect(figure.locator(".to-hip")).toBeVisible();
+    await expect(figure.locator(".on-tape")).toBeHidden();
+    await expect(figure.locator("figcaption")).toHaveText("Flash / To hip");
+    await tape.click();
+    await expect(tape).toHaveAttribute("aria-pressed", "true");
+    await expect(hip).toHaveAttribute("aria-pressed", "false");
+    await expect(figure.locator(".to-hip")).toBeHidden();
+    await expect(figure.locator(".on-tape")).toBeVisible();
+    await expect(figure.locator("figcaption")).toHaveText("Flash / On tape");
+    await page.getByRole("button", { name: "Turn flash off" }).press("Enter");
+    await expect(figure.locator(".reflected")).toBeHidden();
+    await expect(figure.locator("figcaption")).toHaveText("Ambient / On tape");
+    await hip.click();
+    await flash.press("Space");
+    const record = page.getByRole("button", { name: "Open the sample record" });
+    await record.click();
+    const modal = page.getByRole("dialog", { name: "FM-0001" });
+    await expect(modal).toContainText("Woven para-aramid");
+    await expect(modal).toContainText("Repairs");
+    await expect(modal.locator("img")).toHaveAttribute("src", /founder-key/);
+    await modal.getByRole("button", { name: "Close record" }).click();
+    await expect(record).toBeFocused();
+    await record.click();
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+    await expect(figure.locator("figcaption")).toHaveText("Flash / To hip");
+    await expect(page).toHaveURL(/founder\.html#flash$/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });
 }
