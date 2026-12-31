@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-fund --no-audit
       - run: npm run format:check && npm run lint && npm run typecheck
       - run: npm run build && npm test
       - run: npx playwright install --with-deps --only-shell chromium
@@ -38,7 +38,7 @@ jobs:
           path: fibre-morte
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
