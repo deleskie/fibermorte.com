@@ -1,0 +1,51 @@
+name: Verify and publish Fibre Morte
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check && npm run lint && npm run typecheck
+      - run: npm run build && npm test
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Check catalogue and fit tools
+        run: |
+          python3 -m http.server 54873 --bind 127.0.0.1 --directory fibre-morte &
+          trap 'kill "$!"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:54873/ -o /dev/null
+          npx playwright test ui-tests/fibre-morte.spec.ts --workers=1 --reporter=line
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: fibre-morte
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish static files
+        id: deploy
+        uses: actions/deploy-pages@v4
