@@ -3,6 +3,7 @@ import { format } from "prettier";
 import { foundry, gateFilm, routeStudy, sampleRecord } from "./founder";
 import {
   pieces,
+  passage,
   media,
   imagePath,
   warning,
@@ -17,7 +18,7 @@ const read = `<a class="thread" href="#archives"><i></i><img src="images/spine.s
 const head = (home: boolean) => `
 <a class="skip" href="${home ? "#collection" : "#piece"}">Skip to ${home ? "collection" : "piece"}</a>
 <header id="top"><a class="wordmark" href="${home ? "#top" : "./"}">${logo}</a>
-<nav aria-label="Main"><a href="${home ? "" : "./"}#collection">Collection</a><a href="${home ? "" : "./"}#editions">Editions</a><a href="${home ? "" : "./"}#sanctuary">Sanctuary</a><a href="${home ? "" : "./"}#archives">The Archives</a></nav>
+<nav aria-label="Main"><a href="${home ? "" : "./"}#collection">Collection</a><a href="${home ? "" : "./"}#editions">Editions</a><a href="${home ? "" : "./"}#jewellery">Jewellery</a><a href="${home ? "" : "./"}#sanctuary">Sanctuary</a><a href="${home ? "" : "./"}#archives"><span>The&nbsp;</span>Archives</a></nav>
 <a class="studio" href="fit/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3"/></svg>Fit Studio</a></header>`;
 const footer = `<footer><a class="wordmark" href="./">${logo}</a><a class="under" href="./#exchanges">Exchange terms</a><a href="#top">Back to top</a></footer>`;
 const synopsis = (p: Piece) =>
@@ -33,10 +34,10 @@ const page = (
   p?: Piece,
 ) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/>
 <title>${p ? p.title + " — Fibre Morte" : "Fibre Morte — The collection"}</title>
-<meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "The first release, numbered editions and design studies from Fibre Morte."}"/>
+<meta name="description" content="${p?.study ? warning : p ? synopsis(p) : "Explore the first collection, limited editions, jewellery and design studies from Fibre Morte."}"/>
 <meta property="og:title" content="Fibre Morte · ${p?.title || "Collection 01"}"/><meta property="og:image" content="${url}${p ? imagePath(p.campaign?.hero ?? p.views[0]) : "images/passage.webp"}"/>
-<meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign) ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
-<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=11"/><script src="collection.js?v=11" defer></script></head>
+<meta property="og:description" content="${p?.study ? warning : p && (p.edition || p.campaign || p.chapter === "Jewellery") ? synopsis(p) : "Collection preview. Discover the pieces and their story."}"/>
+<meta name="theme-color" content="#101113"/><link rel="icon" href="images/spine.svg" type="image/svg+xml"/><link rel="stylesheet" href="collection.css?v=12"/><script src="collection.js?v=12" defer></script></head>
 <body>${head(!p)}<main>${body}</main>${footer}</body></html>`;
 const img = (v: View, preload = false, alt = v.alt) =>
   `<img src="${imagePath(v)}" alt="${alt}" ${preload ? 'fetchpriority="high"' : 'loading="lazy"'} style="--magnify:${v.scale ?? 1};--origin:${v.pos ?? "50% 50%"}"/>`;
@@ -44,7 +45,7 @@ const link = (p: Piece, n = 0) => `${p.id}.html${n ? "?view=" + n : ""}`;
 function buttons(p: Piece, views: View[]) {
   const all = media(p);
   const options = p.additional ? [...views, p.additional] : views;
-  return `<div class="views" role="group" aria-label="${p.title} view">${options.map((v, i) => `<button type="button" data-view="${all.indexOf(v)}" aria-label="${v.name}" aria-pressed="${!i}"><span>${img(v, false, "")}</span></button>`).join("")}</div>`;
+  return `<div class="views" role="group" aria-label="${p.title} view">${options.map((v, i) => `<button type="button" data-view="${all.indexOf(v)}" aria-label="${v.name}" aria-pressed="${!i}"><span>${img(v, false, "")}</span>${p.chapter === "Jewellery" ? v.name : ""}</button>`).join("")}</div>`;
 }
 function description(p: Piece) {
   const line = (p.campaign ?? p.edition)?.refrain;
@@ -81,6 +82,15 @@ function home() {
 <div class="pieces">${openers.map(card).join("")}</div><noscript>Open a piece to see more views and details.</noscript>
 ${read}</section>
 <section id="editions" aria-label="First limited edition">${album(pieces[3], "Sacrament 001 &nbsp; / &nbsp; Limited edition")}</section>
+<section id="jewellery" class="album" aria-label="Jewellery">
+  <a class="plate" href="${link(passage)}" aria-label="Inspect Passage">${img(passage.views[2])}<span class="plus">${cross}</span></a>
+  <div class="album-copy">
+    <p class="over">Jewellery &nbsp; / &nbsp; Sterling silver</p>
+    <h2><em>${passage.title}</em></h2>
+    <p class="prose">When they left the city, they wore the way out against their skin.</p>
+    <a class="under" href="${link(passage)}">Discover Passage</a>
+  </div>
+</section>
 <section id="sanctuary" aria-labelledby="research"><div class="research-top"><div><p class="over">Design studies &nbsp; / &nbsp; 06</p><h2 id="research">Sanctuary</h2></div>
 <div><p>Five studies in the layers beneath the cloth. One private commission.</p><p class="note">Collection preview. Prices in USD. Orders are closed.</p></div></div>
 <div class="studies">${pieces
@@ -182,6 +192,23 @@ function foundersPage(
   </div>`;
 }
 
+function passagePage(p: Piece, gallery: string) {
+  return `<div id="piece" data-id="${p.id}" class="product-page pendant">
+    <a class="trail" href="./#jewellery">← &nbsp; Jewellery</a>
+    <div class="product-body">
+      <div class="product-heading"><div><p class="over">Jewellery &nbsp; / &nbsp; Preview</p><h1><em>${p.title}</em></h1></div></div>
+      ${gallery}
+      <div class="product-text">
+        <p class="kind">${p.type}</p>
+        ${description(p)}
+        <p class="finish">The Spine marks the entrance on the brushed face. On the reverse, fine contours wrap around the route and a single engraved number.</p>
+        <div class="product-links">${share}<a class="under" href="founder.html#flash">Reveal the route on the coat <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+    ${viewer(p)}
+  </div>`;
+}
+
 function product(p: Piece) {
   const all = media(p);
   const gallery = `<div class="gallery">
@@ -189,6 +216,7 @@ function product(p: Piece) {
  ${buttons(p, p.views)}
  <div class="gallery-note" role="status" aria-atomic="true"></div></div>`;
   if (p.campaign) return foundersPage(p, p.campaign, gallery);
+  if (p.chapter === "Jewellery") return passagePage(p, gallery);
   return `<div id="piece" data-id="${p.id}" class="product-page">
  <a class="trail" href="./#${p.id}">← &nbsp; ${p.chapter} &nbsp; / &nbsp; All pieces</a>
  <div class="product-body">

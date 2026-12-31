@@ -1,10 +1,11 @@
 const play = `<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="currentColor"><path d="M2 1 13 8 2 15Z"/></svg>`;
-const filmLink = 'data-film href="film/the-way-out.mp4"';
+const filmURL = "film/the-way-out.mp4?v=2";
+const filmLink = `data-film href="${filmURL}" data-portrait="film/the-way-out-portrait.mp4?v=2"`;
 
 export const gateFilm = `<a class="gate-link" ${filmLink}>${play} Play film</a>`;
 export const foundry = `
 <section id="film" class="foundry" aria-labelledby="melt-title">
-  <img class="pour" src="images/founder-pour.webp" width="1920" height="1080" loading="lazy" alt="A fine stream of molten silver falls from a jeweller’s crucible into a black mould."/>
+  <img class="pour" src="images/founder-pour.webp?v=2" width="1280" height="720" loading="lazy" alt="A jeweller pours glowing metal from a small crucible."/>
   <div class="foundry-copy">
     <p class="over">The Foundry &nbsp; / &nbsp; .925 sterling silver</p>
     <h2 id="melt-title">Three pieces. <br/>One melt. <br/><em>One owner.</em></h2>
@@ -21,9 +22,9 @@ export const foundry = `
     <form method="dialog"><button type="submit" aria-label="Close film" autofocus>✕</button></form>
   </div>
   <video playsinline controls preload="none" aria-label="The Way Out, Founder’s Edition">
-    <track kind="captions" label="English" srclang="en" src="film/the-way-out.vtt"/>
+    <track kind="captions" label="English" srclang="en" src="film/the-way-out.vtt?v=2"/>
   </video>
-  <p class="film-error" role="status" hidden>Playback unavailable. <a class="under" href="film/the-way-out.mp4">Open the film directly</a></p>
+  <p class="film-error" role="status" hidden>Playback unavailable. <a class="under" href="${filmURL}">Open the film directly</a></p>
 </dialog>`;
 
 // Both reflective paths use the coordinates of the 1086 × 1448 back photograph.

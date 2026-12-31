@@ -9,7 +9,7 @@ export type View = {
 export type Piece = {
   id: string;
   title: string;
-  price: string;
+  price: string | null;
   type: string;
   text: string;
   campaign?: {
@@ -26,7 +26,7 @@ export type Piece = {
   edition?: { refrain: string; finish: string; run: string };
   views: View[];
   additional?: View;
-  chapter: "Collection 01" | "Sacrament 001" | "Sanctuary";
+  chapter: "Collection 01" | "Sacrament 001" | "Sanctuary" | "Jewellery";
   cut?: "offset" | "relay";
   study?: string;
 };
@@ -64,6 +64,31 @@ const key: View = {
 };
 const opening = "Collection 01",
   archive = "Sanctuary";
+export const passage: Piece = {
+  id: "passage",
+  title: "Passage",
+  chapter: "Jewellery",
+  type: "Pendant in .925 sterling silver",
+  price: null,
+  text: "On the first coat, the route lay hidden beneath a strip of black tape. On Passage, it cuts all the way through the silver.",
+  views: [
+    {
+      name: "Front",
+      file: "passage-front.webp",
+      alt: "The Spine above a narrow route cut through the brushed silver face of Passage.",
+    },
+    {
+      name: "Reverse",
+      file: "passage-reverse.webp",
+      alt: "Fine contour lines surround the route on the dark reverse, engraved FM-0001 and 925.",
+    },
+    {
+      name: "Worn",
+      file: "passage-worn.webp",
+      alt: "Passage on a box chain against a black crew neck, just below the collarbone.",
+    },
+  ],
+};
 export const pieces: Piece[] = [
   {
     id: "offset",
@@ -334,6 +359,7 @@ export const pieces: Piece[] = [
       },
     ],
   },
+  passage,
 ];
 export const warning =
   "Untested concept. No protective rating. Do not rely on this design for protection.";

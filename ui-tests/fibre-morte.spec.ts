@@ -306,12 +306,57 @@ for (const width of [320, 390, 820, 1440]) {
   });
 }
 
+for (const width of [320, 390, 820, 1280]) {
+  test("Jewellery and the Passage gallery at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(url);
+    await page
+      .getByRole("navigation")
+      .getByRole("link", { name: "Jewellery" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Passage" }),
+    ).toBeInViewport();
+    await page.getByRole("link", { name: "Discover Passage" }).click();
+    await expect(page).toHaveURL(/passage\.html$/);
+    await expect(page.locator(".enlarge img")).toHaveAttribute(
+      "src",
+      /passage-front\.webp$/,
+    );
+    await page.getByRole("button", { name: "Reverse", exact: true }).click();
+    await expect(page).toHaveURL(/passage\.html\?view=1$/);
+    await page.reload();
+    await page.getByRole("button", { name: "Enlarge Reverse view" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator("img")).toHaveAttribute(
+      "src",
+      /passage-reverse\.webp$/,
+    );
+    await dialog.getByRole("button", { name: "Next view" }).click();
+    await expect(dialog.locator("img")).toHaveAttribute(
+      "src",
+      /passage-worn\.webp$/,
+    );
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(/passage\.html\?view=2$/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page
+      .getByRole("link", { name: "Reveal the route on the coat" })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Fire flash" }),
+    ).toBeInViewport();
+  });
+}
+
 for (const width of [390, 1280]) {
   test("The Foundry and on-demand film at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     const clips: string[] = [];
     page.on("request", (r) => {
-      if (r.url().endsWith(".mp4")) clips.push(r.url());
+      if (new URL(r.url()).pathname.endsWith(".mp4")) clips.push(r.url());
     });
     await page.goto(url + "founder.html#film");
     await expect(
@@ -324,7 +369,8 @@ for (const width of [390, 1280]) {
     expect(clips).toEqual([]);
     const cinema = page.getByRole("dialog", { name: "The Way Out" });
     const player = page.locator("#cinema video");
-    const file = width < 844 ? "the-way-out-portrait.mp4" : "the-way-out.mp4";
+    const file =
+      width < 844 ? "the-way-out-portrait.mp4?v=2" : "the-way-out.mp4?v=2";
     await screening.click();
     await expect(cinema).toBeVisible();
     await expect(player).toHaveJSProperty(
@@ -333,7 +379,7 @@ for (const width of [390, 1280]) {
     );
     await expect(player.locator('track[kind="captions"]')).toHaveAttribute(
       "src",
-      "film/the-way-out.vtt",
+      "film/the-way-out.vtt?v=2",
     );
     // Some open-source Chromium builds omit H.264 and AAC.
     if (

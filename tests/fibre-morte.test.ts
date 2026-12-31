@@ -55,10 +55,14 @@ test("the recheck field explains the biggest missed tolerance, across both cuts 
 
 import { readFileSync, existsSync } from "node:fs";
 import { pieces, media, warning } from "../src/fibre-morte/catalog";
-test("all ten public designs have linked pages, correct study labels and local images", () => {
+test("all eleven public designs have linked pages, correct study labels and local images", () => {
   const base = "fibre-morte/";
   const home = readFileSync(base + "index.html", "utf8");
-  assert.equal(new Set(pieces.map((p) => p.id)).size, 10);
+  assert.equal(new Set(pieces.map((p) => p.id)).size, 11);
+  assert.deepEqual(
+    pieces.filter((p) => p.chapter === "Jewellery").map((p) => p.id),
+    ["passage"],
+  );
   assert.equal(pieces.filter((p) => p.study).length, 5);
   assert.deepEqual(
     pieces.filter((p) => p.campaign).map((p) => p.id),
@@ -69,7 +73,14 @@ test("all ten public designs have linked pages, correct study labels and local i
     const path = p.id + ".html";
     assert(home.includes('href="' + path + '"'));
     const page = readFileSync(base + path, "utf8");
-    assert(page.includes(p.price + " USD"));
+    assert(page.includes('href="./#jewellery"'));
+    if (p.id === "passage") {
+      assert.equal(p.price, null);
+      assert.doesNotMatch(page, /\bUSD\b|data-fit|data-size|data-pose/);
+      assert.match(page, /founder\.html#flash/);
+    } else {
+      assert(p.price && page.includes(p.price + " USD"));
+    }
     assert(page.includes("noindex"));
     assert.equal(page.includes(warning), Boolean(p.study));
     if (p.campaign) {

@@ -560,6 +560,51 @@ header nav {
   margin: 25px 0;
   max-width: 42ch;
 }
+#jewellery {
+  background: #100e0c;
+  border-block: 1px solid #322d29;
+}
+#jewellery .plate img {
+  object-position: 50% 76%;
+}
+#jewellery .plate:focus-visible {
+  mask-image: none;
+  outline-offset: -4px;
+}
+#jewellery .over,
+.pendant .over {
+  color: #dbbfa1;
+  letter-spacing: 0.08em;
+}
+#jewellery .over:before,
+.pendant .over:before {
+  background: currentColor;
+}
+#jewellery .prose {
+  max-width: 29ch;
+}
+@media (min-width: 761px) {
+  #jewellery {
+    grid-template-columns: 43% 1fr;
+    gap: 0;
+  }
+  #jewellery .album-copy {
+    grid-area: 1/1;
+    padding: 52px 0 52px var(--g);
+  }
+  #jewellery .plate {
+    mask-image: linear-gradient(to right, transparent, #000 30%);
+  }
+  #jewellery h2 {
+    font-size: clamp(5rem, 8vw, 10rem);
+  }
+}
+@media (max-width: 760px) {
+  #jewellery .plate {
+    height: min(97vw, 54svh);
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+}
 .note,
 .gallery-note,
 .study-kind {
@@ -729,8 +774,8 @@ header nav {
   width: 67%;
   height: 100%;
   object-fit: cover;
-  object-position: 49% 50%;
-  mask-image: linear-gradient(to right, transparent, #000 39%);
+  object-position: 16% 50%;
+  mask-image: linear-gradient(to right, transparent, #000 28%);
 }
 .foundry-copy {
   padding: clamp(56px, 5.4vw, 110px) 0 clamp(56px, 5.4vw, 110px) var(--g);
@@ -1390,6 +1435,60 @@ header nav {
 .product-text .prose {
   margin: 15px 0 28px;
 }
+.pendant .product-body {
+  max-width: 1220px;
+  margin: auto;
+}
+.pendant .product-heading {
+  padding-top: min(7svh, 7vw);
+}
+.pendant .gallery .plate {
+  background: #090909;
+}
+.pendant .gallery .plate img {
+  mask-image: linear-gradient(to right, transparent, #000 20% 80%, transparent);
+}
+.pendant .views {
+  justify-content: center;
+  gap: clamp(12px, 2vw, 30px);
+}
+.pendant .views button {
+  flex-basis: clamp(60px, 6vw, 74px);
+  color: var(--steel);
+  font-size: 0.84rem;
+}
+.pendant .views button[aria-pressed="true"] {
+  color: var(--paper);
+}
+.pendant .views button span {
+  margin-bottom: 7px;
+  aspect-ratio: 1;
+}
+@media (min-width: 980px) {
+  .pendant .gallery {
+    display: grid;
+    grid-template-columns: clamp(60px, 5vw, 76px) minmax(0, 1fr);
+    gap: clamp(12px, 1.7vw, 28px);
+  }
+  .pendant .gallery .plate {
+    grid-area: 1 / 2;
+    height: clamp(455px, min(52vw, 100svh - 175px), 870px);
+  }
+  .pendant .views {
+    grid-area: 1 / 1;
+    margin: 0;
+    flex-flow: column;
+    align-items: stretch;
+  }
+  .pendant .views button {
+    flex: none;
+  }
+}
+.pendant .finish {
+  color: var(--steel);
+  line-height: 1.65;
+  max-width: 46ch;
+}
 .product-text .primary {
   display: flex;
   justify-content: space-between;
@@ -1830,6 +1929,9 @@ body:has(dialog[open]) {
     font-size: clamp(2rem, 8.2vw, 3.3rem);
     margin: 9px 0 0;
   }
+  .pendant .product-heading {
+    padding: 0;
+  }
   .product-heading span {
     font-size: 1rem;
   }
@@ -1858,8 +1960,11 @@ body:has(dialog[open]) {
     padding-block: 9px 0;
   }
   header nav {
-    gap: 8px;
-    font-size: clamp(0.76rem, 3.3vw, 0.88rem);
+    gap: 4px;
+    font-size: clamp(0.7rem, 3.35vw, 0.91rem);
+  }
+  header nav a span {
+    display: none;
   }
   .wordmark {
     font-size: 0.93rem;

@@ -169,9 +169,8 @@ function foundersFilm(root: HTMLElement) {
       // Choose once per screening so rotating a phone won't restart the film.
       const portrait = matchMedia("(orientation: portrait)").matches;
       cinema.classList.toggle("portrait", portrait);
-      direct.href = video.src = portrait
-        ? "film/the-way-out-portrait.mp4"
-        : play.href;
+      direct.href = video.src =
+        portrait && play.dataset.portrait ? play.dataset.portrait : play.href;
       cinema.showModal();
       // If the device requires a second gesture, native controls are available.
       void video.play().catch(() => {
