@@ -74,12 +74,17 @@ test("all eleven public designs have linked pages, correct study labels and loca
     assert(home.includes('href="' + path + '"'));
     const page = readFileSync(base + path, "utf8");
     assert(page.includes('href="./#jewellery"'));
+    assert(page.includes(p.price + " USD"));
     if (p.id === "passage") {
-      assert.equal(p.price, null);
-      assert.doesNotMatch(page, /\bUSD\b|data-fit|data-size|data-pose/);
+      assert.equal(p.price, "$645");
+      for (const html of [home, page]) {
+        assert.match(
+          html.replace(/\s+/g, " "),
+          /<strong>\$645 USD<\/strong>\s*<span>Sterling silver box chain included/,
+        );
+      }
+      assert.doesNotMatch(page, /data-fit|data-size|data-pose/);
       assert.match(page, /founder\.html#flash/);
-    } else {
-      assert(p.price && page.includes(p.price + " USD"));
     }
     assert(page.includes("noindex"));
     assert.equal(page.includes(warning), Boolean(p.study));
@@ -113,6 +118,22 @@ test("all eleven public designs have linked pages, correct study labels and loca
           assert(art.some((v) => v.name === n + " · " + pose));
     } else assert.equal(art.length, 0);
   }
+});
+
+test("Compact exchange links keep the full terms and remedies accessible", () => {
+  const html = (file: string) =>
+    readFileSync("fibre-morte/" + file, "utf8").replace(/\s+/g, " ");
+  assert.match(html("index.html"), /Read the full exchange terms/);
+  assert.match(html("fit/finder.js"), /exchanges\.html/);
+  const terms = html("exchanges.html");
+  for (const text of [
+    "within 21 days of delivery",
+    "unworn, unwashed and tagged",
+    "Custom commissions are final",
+    "refund or replacement",
+    "legal rights remain intact",
+  ])
+    assert(terms.includes(text), text);
 });
 
 test("HTTP redirects keep the selected look, size and anchor on the storefront", () => {

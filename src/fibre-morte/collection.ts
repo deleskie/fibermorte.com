@@ -75,58 +75,19 @@ function shareButton(root: HTMLElement, pieceURL: () => URL) {
   });
 }
 function homepage() {
-  const cardUpdates = new Map<string, (i: number) => void>();
   const actions = get(".story-actions");
   const last = () => {
     const choice = selected();
     const item = pieces.find((p) => p.id === choice?.id) ?? pieces[0];
     const n = choice?.id === item.id && media(item)[choice.n] ? choice.n : 2;
-    return { item, n, url: productUrl(item.id, n) };
+    return { item, url: productUrl(item.id, n) };
   };
   function sync() {
-    const { item, n, url } = last();
+    const { item, url } = last();
     const back = get<HTMLAnchorElement>("[data-return]", actions);
     back.href = url.href;
     back.textContent = "See " + item.title;
-    if (selected()) cardUpdates.get(item.id)?.(n);
   }
-  document.querySelectorAll<HTMLElement>(".pieces article").forEach((el) => {
-    const p = pieces.find((x) => x.id === el.dataset.id)!;
-    const buttons = el.querySelectorAll<HTMLButtonElement>("[data-view]");
-    const views = media(p);
-    const extra = document.createElement("span");
-    extra.className = "extra-view";
-    extra.hidden = true;
-    get(".views", el).appendChild(extra);
-    const update = (n: number) => {
-      if (!views[n]) return;
-      extra.hidden = Array.from(buttons).some(
-        (b) => Number(b.dataset.view) === n,
-      );
-      extra.textContent = extra.hidden
-        ? ""
-        : views[n].name + (views[n].illustration ? " · Illustrated fit" : "");
-      const fit = el.querySelector<HTMLAnchorElement>("[data-fit]");
-      if (fit) fit.href = "fit/?cut=" + p.id + "&view=" + n;
-      setPhoto(get<HTMLImageElement>(".plate img", el), views[n]);
-      buttons.forEach((b) =>
-        b.setAttribute("aria-pressed", String(Number(b.dataset.view) === n)),
-      );
-      el.querySelectorAll<HTMLAnchorElement>("[data-piece]").forEach(
-        (a) => (a.href = productUrl(p.id, n).href),
-      );
-    };
-    cardUpdates.set(p.id, update);
-    buttons.forEach(
-      (b) =>
-        (b.onclick = () => {
-          const i = Number(b.dataset.view);
-          save(p.id, i);
-          if (selected()) sync();
-          else update(i);
-        }),
-    );
-  });
   sync();
   window.addEventListener("pageshow", sync);
   shareButton(actions, () => last().url);
@@ -237,6 +198,7 @@ function product(root: HTMLElement) {
   let index = 0,
     sizeIndex = 0,
     pose = 0;
+  const fitViews = root.querySelector<HTMLDetailsElement>(".fit-views");
   const sizes = root.querySelectorAll<HTMLButtonElement>("[data-size]");
   const poses = root.querySelectorAll<HTMLButtonElement>("[data-pose]");
   function resize(large: boolean) {
@@ -276,6 +238,7 @@ function product(root: HTMLElement) {
     index = n;
     const photo = photos[n];
     if (photo.illustration) {
+      if (fitViews) fitViews.open = true;
       sizeIndex = Math.floor((index - piece.views.length) / 2);
       pose = (index - piece.views.length) % 2;
     }
@@ -414,4 +377,4 @@ function product(root: HTMLElement) {
 const secure = secureStorefront(location.href);
 if (secure) location.replace(secure);
 else if (page) product(page);
-else homepage();
+else if (document.getElementById("collection")) homepage();

@@ -20,13 +20,14 @@ for (const width of [320, 390, 820, 1280]) {
     await expect(
       page.getByRole("heading", { name: "Founder’s Edition" }),
     ).toBeVisible();
-    const back = page.getByRole("button", { name: "Back", exact: true });
-    await expect(back).toHaveCount(3);
-    for (const b of await back.all()) {
-      await b.click();
-      await expect(b).toHaveAttribute("aria-pressed", "true");
-    }
+    await expect(page.locator(".pieces article")).toHaveCount(3);
+    await expect(page.locator(".pieces img")).toHaveCount(3);
+    await expect(page.locator(".pieces [data-view]")).toHaveCount(0);
+    await expect(page.locator("#offset .plate")).toBeInViewport();
     await page.getByRole("link", { name: "Explore OFFSET" }).click();
+    const back = page.getByRole("button", { name: "Back", exact: true });
+    await back.click();
+    await expect(back).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(/offset.html.*view=2/);
     const photo = page.getByRole("button", { name: "Enlarge Back view" });
     await photo.click();
@@ -45,6 +46,9 @@ for (const width of [320, 390, 820, 1280]) {
       page.getByRole("button", { name: "Enlarge Open view" }),
     ).toBeFocused();
     await widthCheck();
+    const fit = page.locator(".fit-views");
+    await expect(fit).toHaveJSProperty("open", false);
+    await fit.locator("summary").click();
     await expect(
       page
         .getByRole("group", { name: "Illustrated sizes and poses" })
@@ -104,13 +108,12 @@ for (const width of [320, 1280]) {
       await expect(page.locator("#editions .verse em")).toHaveText(
         "We gave it to the dead.",
       );
-      const card = page.locator("#relay");
-      await card.getByRole("button", { name: "Hood up", exact: true }).click();
-      await expect(card.locator(".plate img")).toHaveAttribute(
-        "src",
-        /relay-passage/,
+      await expect(page.locator("#editions")).toContainText(
+        "50 numbered pieces",
       );
-      await card.getByRole("link", { name: "View piece" }).click();
+      await expect(page.locator("#editions .edition")).toHaveCount(0);
+      await page.getByRole("link", { name: "Explore RELAY Carbon" }).click();
+      await page.getByRole("button", { name: "Hood up", exact: true }).click();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
         /relay-passage/,
@@ -121,6 +124,7 @@ for (const width of [320, 1280]) {
       await expect(
         page.evaluate(() => document.documentElement.scrollWidth),
       ).resolves.toBeLessThanOrEqual(width);
+      await page.locator(".fit-views summary").click();
       await page.getByRole("button", { name: "S", exact: true }).click();
       await expect(page.locator(".enlarge img")).toHaveAttribute(
         "src",
@@ -254,7 +258,11 @@ for (const width of [320, 390, 820, 1440]) {
       await expect(page.locator(".commission-price")).toContainText(
         "$5,000 USD",
       );
-      await expect(page.locator(".serials h2")).toContainText("FM-0002");
+      await page.getByRole("link", { name: "Commission", exact: true }).click();
+      await expect(page.locator(".commission-price")).toBeInViewport();
+      await expect(page.locator(".serials")).toContainText("FM-0001 · FM-0002");
+      await expect(page.locator(".serials")).toHaveCSS("font-size", "14px");
+      await expect(page.locator("#register-title")).toHaveText("Made for one.");
       await checkWidth();
     },
   );
@@ -291,6 +299,8 @@ for (const width of [320, 390, 820, 1440]) {
     const modal = page.getByRole("dialog", { name: "FM-0001" });
     await expect(modal).toContainText("Woven para-aramid");
     await expect(modal).toContainText("Key, Spine and Token");
+    await expect(modal).toContainText("Matching pieces");
+    await expect(modal.getByText("FM-0001", { exact: true })).toHaveCount(1);
     await expect(modal).toContainText("Repairs");
     await expect(modal.locator("img")).toHaveAttribute("src", /founder-key/);
     await modal.getByRole("button", { name: "Close record" }).click();
@@ -317,7 +327,16 @@ for (const width of [320, 390, 820, 1280]) {
     await expect(
       page.getByRole("heading", { name: "Passage" }),
     ).toBeInViewport();
-    await page.getByRole("link", { name: "Discover Passage" }).click();
+    for (const selector of ["#jewellery", ".pendant"]) {
+      await expect(
+        page.locator(selector + " .passage-price strong"),
+      ).toHaveText("$645 USD");
+      await expect(page.locator(selector + " .passage-price span")).toHaveText(
+        "Sterling silver box chain included",
+      );
+      if (selector === "#jewellery")
+        await page.getByRole("link", { name: "Discover Passage" }).click();
+    }
     await expect(page).toHaveURL(/passage\.html$/);
     await expect(page.locator(".enlarge img")).toHaveAttribute(
       "src",

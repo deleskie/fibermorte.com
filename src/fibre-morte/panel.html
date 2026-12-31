@@ -127,7 +127,7 @@
         <p class="terms">
           <a data-return href="../">View piece</a
           ><a href="../#collection">View collection</a
-          ><a href="../#exchanges">Exchange terms</a>
+          ><a href="../exchanges.html">Exchange terms</a>
         </p>
       </div>
     </section>

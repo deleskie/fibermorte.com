@@ -9,7 +9,7 @@ export type View = {
 export type Piece = {
   id: string;
   title: string;
-  price: string | null;
+  price: string;
   type: string;
   text: string;
   campaign?: {
@@ -17,7 +17,7 @@ export type Piece = {
     refrain: string;
     details: (View & {
       label: string;
-      title: string;
+      title?: string;
       text: string;
       id: string;
       feature?: boolean;
@@ -69,7 +69,7 @@ export const passage: Piece = {
   title: "Passage",
   chapter: "Jewellery",
   type: "Pendant in .925 sterling silver",
-  price: null,
+  price: "$645",
   text: "On the first coat, the route lay hidden beneath a strip of black tape. On Passage, it cuts all the way through the silver.",
   views: [
     {
@@ -192,7 +192,7 @@ export const pieces: Piece[] = [
     edition: {
       refrain: "We gave it to the dead.",
       finish: "Clear, smoke and amber crystal.",
-      run: "50 numbered pieces, each with a matching archive card.",
+      run: "50 numbered pieces",
     },
     views: [
       {
@@ -303,8 +303,7 @@ export const pieces: Piece[] = [
           label: "Vent",
           file: "founder-vent.webp",
           alt: "A fine black mesh vent beneath the lifted raw shoulder seam, held with a single amber stitch",
-          title: "Just beneath the seam.",
-          text: "Reach forward and the raw edge across the shoulders lifts. A strip of black mesh beneath it gives warm air a way out.",
+          text: "A raw seam lifts as you reach forward, opening a strip of black mesh.",
         },
         {
           id: "hem",
@@ -312,8 +311,7 @@ export const pieces: Piece[] = [
           label: "NFC",
           file: "founder-hem.webp",
           alt: "The number FM-0001 woven in ivory on a black label above the ribbed hem",
-          title: "A number with a past.",
-          text: "Turn over the silver pull. The same number is woven into the hem. Tap the label with your phone to see how the piece was made and every time it came back to us.",
+          text: "Tap the hem to read the history of your number, from the first fitting to the last repair.",
         },
         {
           id: "pocket",
@@ -321,8 +319,7 @@ export const pieces: Piece[] = [
           label: "RF shielding",
           file: "founder-pocket.webp",
           alt: "A removable black roll-top phone sleeve in the charcoal inner pocket, marked by a single amber stitch",
-          title: "What you keep.",
-          text: "A removable Faraday sleeve sits inside the right panel. When the sleeve is folded shut, its conductive lining is designed to limit signals to and from your phone. Lift it out before washing.",
+          text: "A removable Faraday sleeve is designed to limit phone signals when closed. Remove it before washing.",
         },
         {
           id: "cuff",
@@ -330,8 +327,7 @@ export const pieces: Piece[] = [
           label: "NFC",
           file: "founder-cuff.webp",
           alt: "A slim circular NFC tag partly withdrawn from a small woven pocket inside the ribbed cuff",
-          title: "What you share.",
-          text: "Your contact card tonight, your latest work tomorrow. A programmable NFC tag in the left cuff shares your chosen link with a tap from a compatible phone.",
+          text: "A programmable NFC tag in the left cuff shares your chosen link with a tap.",
         },
         {
           name: "Front panels",
@@ -341,7 +337,7 @@ export const pieces: Piece[] = [
           file: "founder-weave.webp",
           alt: "Black jersey folded back beside the silver zip to reveal a golden para-aramid weave over washed charcoal",
           title: "The last seam.",
-          text: "We’ve specified an inner layer made of ballistic fibre for both front panels. The last seam closes the black jersey over the golden weave of para-aramid.",
+          text: "We’ve specified an inner layer made of ballistic fibre for both front panels. A golden weave of para-aramid sits between black jersey and washed charcoal.",
         },
       ],
     },

@@ -93,7 +93,7 @@ export const sampleRecord = `
       <div><dt>Finish</dt><dd>Washed charcoal</dd></div>
       <div><dt>Interlining</dt><dd>Woven para-aramid</dd></div>
       <div><dt>Single melt</dt><dd>.925 sterling silver</dd></div>
-      <div><dt>FM-0001</dt><dd>Key, Spine and Token</dd></div>
+      <div><dt>Matching pieces</dt><dd>Key, Spine and Token</dd></div>
       <div><dt>First fitting</dt><dd>Awaiting sample</dd></div>
       <div><dt>Repairs</dt><dd>No entries yet</dd></div>
     </dl>
