@@ -22,6 +22,7 @@ const head = (home: boolean, terms: boolean) => `
 <a class="studio" href="fit/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 3 3m1-7 3 3"/></svg>Fit Studio</a></header>`;
 const footer = `<footer><a class="wordmark" href="./">${logo}</a><a class="under" href="exchanges.html">Exchange terms</a><a href="#top">Back to top</a></footer>`;
 const chain = "Sterling silver box chain included";
+const foundersPromise = `<p class="prose verse"><em>The last hand to touch every numbered piece belongs to one of the founders.</em></p>`;
 const passagePrice = `<p class="passage-price"><strong>${passage.price} USD</strong><span>${chain}</span></p>`;
 const synopsis = (p: Piece) =>
   [
@@ -190,8 +191,8 @@ function foundersPage(
       <p class="commission-price">${p.price} USD</p>
     </div>
     <div class="register-copy">
-      <p class="prose">One number, engraved on the Key, the Spine and the Token.</p>
-      <p class="finish">Washed charcoal, fitted to you and finished by hand. The Token comes in its case with your signed archive card.</p>
+      ${foundersPromise}
+      <p class="finish">Washed charcoal, fitted to you and finished by hand. The Key, the Spine and the Token share one engraved number. The Token comes in its case with your signed archive card.</p>
       <p class="serials">FM-0001 · FM-0002 <span>Reserved for the founders</span></p>
       <div class="product-links">${share}<a class="under" href="./#archives">The First Coat</a><a class="under" href="./#founder">All pieces</a></div>
     </div>
@@ -211,6 +212,7 @@ function passagePage(p: Piece, gallery: string) {
         <p class="kind">${p.type}</p>
         ${description(p)}
         <p class="finish">The Spine marks the entrance on the brushed face. On the reverse, fine contours wrap around the route and the number engraved for the Passage series.</p>
+        ${foundersPromise}
         <div class="product-links">${share}<a class="under" href="founder.html#flash">Reveal the route on the coat <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>

@@ -75,6 +75,13 @@ test("all eleven public designs have linked pages, correct study labels and loca
     const page = readFileSync(base + path, "utf8");
     assert(page.includes('href="./#jewellery"'));
     assert(page.includes(p.price + " USD"));
+    const promise =
+      "The last hand to touch every numbered piece belongs to one of the founders.";
+    assert.equal(
+      page.replace(/\s+/g, " ").split(promise).length - 1,
+      p.id === "founder" || p.id === "passage" ? 1 : 0,
+      path,
+    );
     if (p.id === "passage") {
       assert.equal(p.price, "$645");
       for (const html of [home, page]) {
